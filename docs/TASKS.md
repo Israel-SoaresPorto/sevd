@@ -165,7 +165,7 @@
 - **Aceite:** `pnpm dev` abre as 4 rotas; build gera chunks distintos para `capture`, `dashboard`, `categories`, `settings`; nenhuma requisição a domínio externo no Network; `package.json` ainda contém `@sevd/core: workspace:*`; `tsconfig.json` ainda estende `../../tsconfig.base.json`; `pnpm typecheck`, `pnpm lint` e `pnpm test` continuam verdes na raiz.
 - **Verificar:** `git diff --stat` não mostra remoção de scripts/dependências da T-001; `pnpm build` e inspeção da saída em `apps/web/dist/assets`.
 
-### [ ] T-031 — Banco Dexie
+### [ X ] T-031 — Banco Dexie
 - **Escopo:** `data/local/db.ts` (`SevdDatabase`, versão 1, índices **sem `&`**: `bookmarks: 'id, normalizedUrl, domain, categoryId, *tags, createdAt, updatedAt'`, `categories: 'id, name, updatedAt'`).
 - **Fora do escopo:** tabela de tags; repos.
 - **Dependências:** T-030, T-010.
