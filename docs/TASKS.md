@@ -171,7 +171,7 @@
 - **Dependências:** T-030, T-010.
 - **Aceite (teste de integração com `fake-indexeddb`):** inserir dois bookmarks com mesma `normalizedUrl` (um ativo, um lápide) **não** dispara `ConstraintError`.
 
-### [ ] T-032 — Repositórios e preferências
+### [ X ] T-032 — Repositórios e preferências
 - **Escopo:** `bookmark.repo.ts`, `category.repo.ts` (CRUD cru, sem regras de negócio), `preferences.repo.ts` (leitura/escrita síncrona em `localStorage` chave `sevd_preferences`, defaults de `DEFAULT_PREFERENCES`, tolera JSON corrompido).
 - **Dependências:** T-031.
 - **Aceite (testes):** defaults quando vazio; JSON inválido → defaults sem lançar; gravação parcial preserva demais campos.
