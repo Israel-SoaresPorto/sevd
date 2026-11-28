@@ -176,7 +176,7 @@
 - **Dependências:** T-031.
 - **Aceite (testes):** defaults quando vazio; JSON inválido → defaults sem lançar; gravação parcial preserva demais campos.
 
-### [ ] T-033 — `capture.service` (salvar/atualizar link)
+### [ X ] T-033 — `capture.service` (salvar/atualizar link)
 - **Escopo:** `saveOrUpdateBookmark` (A§5.2-A): 3 casos (ativo → atualiza mantendo `id`/`createdAt`; só lápide → **ressurreição do zero**, remove lápides duplicadas extras; nenhum → cria); `findActiveByUrl` para a pílula "Já salvo"; `enrichBookmark(id, {title, faviconUrl})` que só atualiza se `title === domain` (Caso B do A§7.2); chama `ensurePersistentStorage()` após a 1ª gravação (RF-19). Tudo em `db.transaction('rw', …)`.
 - **Refs:** RF-05, RF-08, RF-19, PRD §3.1.
 - **Dependências:** T-032, T-012.
