@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { DEFAULT_PREFERENCES } from '@sevd/core'
 import type { UserPreferences } from '@sevd/core'
 import {
@@ -6,28 +6,7 @@ import {
   PREFERENCES_STORAGE_KEY,
 } from '@/data/local/repositories/preferences'
 
-function createMemoryStorage() {
-  const store = new Map<string, string>()
-  return {
-    getItem: (key: string) => store.get(key) ?? null,
-    setItem: (key: string, value: string) => {
-      store.set(key, value)
-    },
-    removeItem: (key: string) => {
-      store.delete(key)
-    },
-  }
-}
-
 describe('Repositório de Preferências do Usuário', () => {
-  beforeEach(() => {
-    vi.stubGlobal('localStorage', createMemoryStorage())
-  })
-
-  afterEach(() => {
-    vi.unstubAllGlobals()
-  })
-
   it('deve retornar preferências padrão quando storage for vazio', async () => {
     const repository = createPreferencesRepository(localStorage)
 
@@ -53,12 +32,12 @@ describe('Repositório de Preferências do Usuário', () => {
       theme: 'dark',
       viewMode: 'compact',
     } as Partial<UserPreferences>
-    
+
     repository.save(patch)
 
     const preferences = repository.get()
 
-    expect(preferences).toMatchObject({ 
+    expect(preferences).toMatchObject({
       theme: patch.theme,
       viewMode: patch.viewMode,
       sortBy: DEFAULT_PREFERENCES.sortBy,
