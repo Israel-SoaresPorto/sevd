@@ -1,3 +1,4 @@
+import { cleanup } from '@testing-library/react'
 import { beforeEach, vi } from 'vitest'
 
 const persist = vi.fn().mockResolvedValue(true)
@@ -24,4 +25,5 @@ beforeEach(() => {
       persist,
     },
   })
+  cleanup()
 })

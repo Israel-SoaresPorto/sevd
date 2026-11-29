@@ -20,6 +20,7 @@ const config = defineConfig({
     }),
   ],
   test: {
+    environment: 'jsdom',
     setupFiles: ['./tests/setup.ts'],
   },
 })
