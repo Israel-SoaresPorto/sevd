@@ -182,7 +182,7 @@
 - **Dependências:** T-032, T-012.
 - **Aceite (integração):** os 3 casos; ressurreição reinicia `createdAt`/`updatedAt` e descarta nota/tags/categoria/favorito antigos; `http://x.com/a?utm_source=y` e `https://www.x.com/a` caem no mesmo registro; `enrichBookmark` não sobrescreve título já editado.
 
-### [ ] T-034 — `category.service`
+### [ X ] T-034 — `category.service`
 - **Escopo:** criar (unicidade entre ativos → `DuplicateNameError`; ressurreição de lápide; defaults `Folder` + `getDeterministicColor`), renomear (colisão com lápide → exclusão física na mesma transação), editar cor/ícone, excluir com cascata (`categoryId = null` + `updatedAt` dos links ativos na mesma transação), contagem de links afetados.
 - **Refs:** RF-06, RF-15, A§5.2-B.
 - **Dependências:** T-032, T-014.
