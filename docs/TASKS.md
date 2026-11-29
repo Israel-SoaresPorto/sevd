@@ -194,7 +194,7 @@
 - **Dependências:** T-032, T-014.
 - **Aceite (integração):** combinações de filtros; múltiplas tags em AND; ordenação `newest|oldest|alpha`; tags de link excluído **não** aparecem em `listActiveTags`; desfazer restaura todos os campos.
 
-### [ ] T-036 — `backup.service` (exportar/importar)
+### [ X ] T-036 — `backup.service` (exportar/importar)
 - **Escopo:** exportar `.json` (`BackupPayloadV1` com lápides, sem preferências) e `.md` (ativos agrupados por categoria); gravar `lastBackupAt` **só** no `.json`; importar em 4 estágios usando `@sevd/core` (Valibot via `import()` dinâmico) com mesclagem aplicada em **transação única**; retornar `summary` + relatório.
 - **Refs:** RF-17, RF-18.
 - **Dependências:** T-016, T-032.
