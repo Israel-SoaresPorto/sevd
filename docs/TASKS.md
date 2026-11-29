@@ -188,7 +188,7 @@
 - **Dependências:** T-032, T-014.
 - **Aceite (integração):** os cenários acima, incluindo "excluir categoria atualiza `updatedAt` de **todos** os links afetados"; nome duplicado case-insensitive rejeitado; limite de 50 chars.
 
-### [ ] T-035 — `bookmark.service` (consulta, favorito, excluir/desfazer)
+### [ X ] T-035 — `bookmark.service` (consulta, favorito, excluir/desfazer)
 - **Escopo:** `queryBookmarks({ q, view, cat, tags, sortBy })` (AND entre filtros; `view` vence `cat`; busca por título/domínio/nota via `text-search`; só ativos), `toggleFavorite`, `softDelete`, `undoDelete` (limpa `deletedAt`, preserva dados), `listActiveTags()` com contagem (**somente links ativos**), contadores por categoria/Inbox/Favoritos.
 - **Refs:** RF-11, RF-12, RF-14, RF-16.
 - **Dependências:** T-032, T-014.
