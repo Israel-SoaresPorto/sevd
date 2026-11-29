@@ -1,10 +1,23 @@
-
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>web</title>
+    <title>SEVD</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('sevd_preferences')
+          var prefs = raw ? JSON.parse(raw) : null
+          var theme = prefs && prefs.theme ? prefs.theme : 'system'
+          var isDark =
+            theme === 'dark' ||
+            (theme === 'system' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', isDark)
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>
