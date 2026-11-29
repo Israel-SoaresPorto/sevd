@@ -136,7 +136,7 @@
 - **Dependências:** T-021.
 - **Aceite (testes):** SVG recebe CSP; > 256 KB → 404; `text/html` → 404; headers exatos.
 
-### [ ] T-025 — Integração dev do Hono e `wrangler.jsonc`
+### [ X ] T-025 — Integração dev do Hono e `wrangler.jsonc`
 - **Escopo:**
   1. **Editar** o `apps/web/vite.config.ts` existente (criado na T-030), sem recriá-lo, adicionando `@hono/vite-dev-server` (devDependency de `@sevd/web`) interceptando só `/api/*` (`exclude: [/^(?!\/api\/).*/]`, A§7.1). Apontar o `entry` do plugin para `apps/api/src/index.ts` por **caminho relativo**, sem adicionar `@sevd/api` como dependência do web (ver inconsistência nº 5 em `AGENTS.md`).
   2. **Criar** `wrangler.jsonc` na **raiz** do monorepo exatamente como em A§7.1 (`name: "sevd"`, `main: "apps/api/src/index.ts"`, `compatibility_date`, `assets.directory: "apps/web/dist"`, `not_found_handling: "single-page-application"`, `run_worker_first: ["/api/*"]`).
@@ -195,7 +195,7 @@
 - **Aceite (integração):** combinações de filtros; múltiplas tags em AND; ordenação `newest|oldest|alpha`; tags de link excluído **não** aparecem em `listActiveTags`; desfazer restaura todos os campos.
 
 ### [ X ] T-036 — `backup.service` (exportar/importar)
-- **Escopo:** exportar `.json` (`BackupPayloadV1` com lápides, sem preferências) e `.md` (ativos agrupados por categoria); gravar `lastBackupAt` **só** no `.json`; importar em 4 estágios usando `@sevd/core` (Valibot via `import()` dinâmico) com mesclagem aplicada em **transação única**; retornar `summary` + relatório.
+- **Escopo:** exportar `.json` (`BackupPayloadV1` com lápides, sem preferências) e `.md` (ativos agrupados por categoria); gravar `lastBackupAt` **só** no `.json`; importar em 4 estágios usando `@sevd/core` (Zod via `import()` dinâmico, D-09) com mesclagem aplicada em **transação única**; retornar `summary` + relatório.
 - **Refs:** RF-17, RF-18.
 - **Dependências:** T-016, T-032.
 - **Aceite (integração):** exportar → limpar banco → importar restaura tudo; reimportar o mesmo arquivo = `0 criados · 0 atualizados · N ignorados`; payload inválido não altera o banco; `.md` não grava `lastBackupAt`.
@@ -233,19 +233,19 @@
 - **Escopo:** `features/capture/CaptureForm` usado em `/save` e no Modal: título (≤ 200, fallback domínio), nota (≤ 280), categoria, tags, favorito, validação inline de URL; botão **Salvar habilitado imediatamente**; fluxo de `/api/metadata` com `isTitleDirty` e Caso B (salvar antes da resposta → `enrichBookmark`); pílula **"Já salvo"** + botão **"Atualizar Link"** e pré-preenchimento de nota nova; `Ctrl+Enter` salva; teclado virtual não cobre o botão.
 - **Refs:** RF-03, RF-05, RF-08, RF-10, A§7.2.
 - **Dependências:** T-033, T-034, T-042, T-043.
-- **Aceite:** teste de componente/E2E: digitar no título antes da resposta tardia mantém o texto do usuário; offline salva com domínio como título; link ativo existente mostra "Já salvo".
+- **Aceite (componente/manual; E2E na T-061):** digitar no título antes da resposta tardia mantém o texto do usuário; offline salva com domínio como título; link ativo existente mostra "Já salvo".
 
 ### [ ] T-045 — Rota `/save` (captura externa)
 - **Escopo:** extração via `share-extractor`; URL inválida → aviso + botão para `/` (RF-04); pós-salvar: `source=bookmarklet` → `window.close()` após ~1,2 s + botão "Fechar janela"; Share Target → botões "Abrir meus links" e "Fechar". Não depende de `window.opener`.
 - **Refs:** RF-01, RF-02, RF-04, RF-09, RF-10.
 - **Dependências:** T-044, T-013.
-- **Aceite (E2E):** `/save?url=…&source=bookmarklet` salva e tenta fechar; `/save?text=olha%20https://x.com/a.` extrai a URL; `/save` sem URL válida mostra o aviso; interativo < 500 ms com cache (medir, T-062).
+- **Aceite (componente/manual; E2E na T-061):** `/save?url=…&source=bookmarklet` salva e tenta fechar; `/save?text=olha%20https://x.com/a.` extrai a URL; `/save` sem URL válida mostra o aviso; interativo < 500 ms com cache (medir, T-062).
 
 ### [ ] T-046 — Dashboard: sidebar, busca e filtros
 - **Escopo:** Sidebar (Todos, Inbox, Favoritos, categorias com contador + "Gerenciar", tags com contador), barra de busca (atalhos `/` e `Ctrl+K`), filtros na URL (`replace` ao digitar, `push` ao alternar), estado ativo exclusivo.
 - **Refs:** RF-11, RF-12.
 - **Dependências:** T-035, T-041.
-- **Aceite (E2E):** filtros sobrevivem a reload; voltar/avançar funciona; múltiplas tags em AND; busca ignora acentos.
+- **Aceite (componente/manual; E2E na T-061):** filtros sobrevivem a reload; voltar/avançar funciona; múltiplas tags em AND; busca ignora acentos.
 
 ### [ ] T-047 — Dashboard: listagem
 - **Escopo:** Cards e Lista Compacta (favicon via `/api/favicon` ou avatar local conforme `faviconMode`, título abre em nova aba com `rel="noopener noreferrer"`, badge de domínio, nota, categoria, até 2 tags + `+N`, data pt-BR), alternância `viewMode`, ordenação `sortBy` (RF-16), empty states distintos (coleção vazia × busca sem resultado).
@@ -257,13 +257,13 @@
 - **Escopo:** ações por item (favoritar, copiar URL com toast, editar abrindo o Modal com URL **somente leitura**, excluir), botão/campo "adicionar link" abrindo o Modal (RF-03), exclusão imediata com toast `Link excluído · '<Título>'` + **[ Desfazer ]** por 5 s, menu por item em telas sem hover, toasts "Link salvo"/"Link atualizado" ao fechar o Modal.
 - **Refs:** RF-03, RF-09, RF-14.
 - **Dependências:** T-044, T-047.
-- **Aceite (E2E):** excluir → desfazer em 5 s restaura tudo; após 5 s o link continua excluído; copiar URL mostra toast; editar não permite alterar a URL.
+- **Aceite (componente/manual; E2E na T-061):** excluir → desfazer em 5 s restaura tudo; após 5 s o link continua excluído; copiar URL mostra toast; editar não permite alterar a URL.
 
 ### [ ] T-049 — Rota `/categories`
 - **Escopo:** CRUD com busca local, paleta de 8 cores, 24 ícones, contagem de links, confirmação de exclusão informando quantos links serão afetados, erro inline para nome duplicado.
 - **Refs:** RF-15.
 - **Dependências:** T-034, T-041.
-- **Aceite (E2E):** excluir categoria com 3 links → confirmação cita "3 links" → links aparecem na Inbox; renomear para nome já existente mostra erro.
+- **Aceite (componente/manual; E2E na T-061):** excluir categoria com 3 links → confirmação cita "3 links" → links aparecem na Inbox; renomear para nome já existente mostra erro.
 
 ### [ ] T-050 — `/settings`: preferências, persistência e instalação
 - **Escopo:** controles de tema, `viewMode`, `sortBy`, `fetchMetadata`, `faviconMode` (sincronizados com o Dashboard); status do `storage.persist()` ("Armazenamento protegido" / "Pode ser apagado pelo navegador" + orientação); seção "Salvar de qualquer lugar" (botão instalar via `beforeinstallprompt`, instruções Android e iOS adaptadas às capacidades detectadas).
@@ -278,10 +278,10 @@
 - **Aceite:** em página real, clicar no bookmarklet abre popup 440×580 em `/save?...&source=bookmarklet` com `url`, `title`, `text` (≤ 280) e `icon` preenchidos.
 
 ### [ ] T-052 — `/settings`: backup (exportar/importar)
-- **Escopo:** botões exportar `.json`/`.md`, importar com seletor de arquivo, `valibot` carregado sob demanda, banner `X criados · Y atualizados · Z ignorados` + 2ª linha condicional de ajustes de sanitização, erros estruturais claros, exibição de `lastBackupAt`.
+- **Escopo:** botões exportar `.json`/`.md`, importar com seletor de arquivo, `zod` carregado sob demanda (D-09), banner `X criados · Y atualizados · Z ignorados` + 2ª linha condicional de ajustes de sanitização, erros estruturais claros, exibição de `lastBackupAt`.
 - **Refs:** RF-17, RF-18.
 - **Dependências:** T-036, T-050.
-- **Aceite (E2E):** exportar → reimportar mostra banner; arquivo inválido não altera dados; chunk `settings` não inclui `valibot` até iniciar a importação.
+- **Aceite (componente/manual; E2E na T-061):** exportar → reimportar mostra banner; arquivo inválido não altera dados; chunk `settings` não inclui `zod` até iniciar a importação.
 
 ### [ ] T-053 — Atalhos e acessibilidade transversal
 - **Escopo:** `/` e `Ctrl+K` (busca), `Ctrl+Enter` (salvar), `Esc` (dropdown/modal), foco visível, `aria-*` nos componentes, contraste AA nos dois temas, `prefers-reduced-motion`.
@@ -310,7 +310,7 @@
 - **Aceite:** `pnpm --filter @sevd/web e2e` verde em Chromium.
 
 ### [ ] T-062 — Auditoria de performance, privacidade e segurança
-- **Escopo:** medir abertura de `/save` (< 500 ms instalado, < 3 s em 4G na primeira visita); confirmar **zero** requisições a terceiros; revisar headers e limites da API; confirmar que `/save` não carrega Sidebar/Valibot.
+- **Escopo:** medir abertura de `/save` (< 500 ms instalado, < 3 s em 4G na primeira visita); confirmar **zero** requisições a terceiros; revisar headers e limites da API; confirmar que `/save` não carrega Sidebar/Zod.
 - **Refs:** RNF-1, RNF-3, RNF-5.
 - **Dependências:** T-060.
 - **Aceite:** relatório curto em `docs/DECISIONS.md` com números medidos e ajustes feitos.

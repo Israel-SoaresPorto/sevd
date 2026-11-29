@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitest/config'
 import { devtools } from '@tanstack/devtools-vite'
+import devServer from '@hono/vite-dev-server'
 
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 
@@ -13,6 +14,10 @@ const config = defineConfig({
     tailwindcss(),
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),
     viteReact(),
+    devServer({
+      entry: '../api/src/index.ts',
+      exclude: [/^(?!\/api\/).*/],
+    }),
   ],
   test: {
     setupFiles: ['./tests/setup.ts'],
