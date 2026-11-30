@@ -206,7 +206,7 @@
 
 > Regra da fase: `ui/` é puro; `features/` orquestra; nenhum componente toca em Dexie.
 
-### [ ] T-040 — Tema sem flash e preferências na UI
+### [ X ] T-040 — Tema sem flash e preferências na UI
 - **Escopo:** **editar** o `index.html` da T-030, inserindo o script inline anti-FOUC no `<head>` (A§8.1); hook `usePreferences` (reativo, em `features/`); aplicação do tema (`system|light|dark`) também reagindo a mudança do SO.
 - **Refs:** RF-21, RNF-8.
 - **Dependências:** T-032, T-030.

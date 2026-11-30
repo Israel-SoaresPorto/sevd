@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 
 const DARK_MEDIA_QUERY = '(prefers-color-scheme: dark)'
 
-export function resolveIsdark(
+export function resolveIsDark(
   theme: UserPreferences['theme'],
   prefersDarkMode: boolean,
 ) {
@@ -25,7 +25,7 @@ export default function useThemeSync() {
     const mediaQuery = window.matchMedia(DARK_MEDIA_QUERY)
 
     const sync = () => {
-      const isDarkMode = resolveIsdark(theme, mediaQuery.matches)
+      const isDarkMode = resolveIsDark(theme, mediaQuery.matches)
       applyTheme(isDarkMode)
     }
 
