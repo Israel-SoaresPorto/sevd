@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/categories')({ component: CategoriesPage })
+export const Route = createFileRoute('/_dashboard/categories')({ component: CategoriesPage })
 
 function CategoriesPage() {
   return (
