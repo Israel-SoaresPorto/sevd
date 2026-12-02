@@ -1,0 +1,32 @@
+import { Menu } from 'lucide-react'
+import { Button } from '../ui/button'
+import { useSidebar } from '../ui/sidebar'
+import { cn } from '@/lib/utils'
+
+interface AppHeaderProps {
+  children?: React.ReactNode
+  className?: string
+}
+
+export default function AppHeader({ children, className }: AppHeaderProps) {
+  const { toggleSidebar } = useSidebar()
+
+  return (
+    <header
+      className={cn(
+        'flex items-center justify-between p-4 gap-4 border-b-border border-b',
+        className,
+      )}
+    >
+      <Button
+        variant="ghost"
+        size="icon"
+        className="md:hidden"
+        onClick={toggleSidebar}
+      >
+        <Menu className="size-4" />
+      </Button>
+      {children}
+    </header>
+  )
+}
