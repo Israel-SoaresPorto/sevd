@@ -15,7 +15,7 @@ import {
 import { Inbox, LayoutGrid, Star } from 'lucide-react'
 import IconCategory from '../icon-category'
 import { Link, useNavigate } from '@tanstack/react-router'
-import TagBadge from '../tag-bagde'
+import TagBadge from '../tag-badge'
 import type { DashboardView } from '@/routes/-search-params'
 
 const categories = [

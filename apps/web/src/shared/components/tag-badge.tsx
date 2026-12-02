@@ -1,12 +1,12 @@
 import { cn } from '@/lib/utils'
 import { Badge } from './ui/badge'
 
-interface IconCategoryProps {
+interface TagBadgeProps {
   name: string
   className?: string
 }
 
-export default function TagBadge({ name, className }: IconCategoryProps) {
+export default function TagBadge({ name, className }: TagBadgeProps) {
   return (
     <Badge
       variant="secondary"
