@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ChevronLeft } from 'lucide-react'
 import { validateSaveSearchParams } from './-search-params'
+import { FaviconAvatar } from '@/shared/components/favicon-avatar'
+import { CategoryCombobox } from '#/shared/components/category-combobox'
 
 export const Route = createFileRoute('/save')({
   component: SaveCapturePage,
@@ -22,7 +24,16 @@ function SaveCapturePage() {
         <p>Salvar links</p>
       </header>
       <main className="flex-1 overflow-y-auto p-4">
-        <p>Conteúdo da página de salvamento de links</p>
+        <div className="flex flex-col items-center justify-center gap-4 bg-sidebar p-4 rounded-md border border-border">
+          <FaviconAvatar domain="github.com" faviconMode="proxy" />
+          <CategoryCombobox
+            categories={[]}
+            onChange={() => {}}
+            value={'Technology'}
+            className="max-w-xs"
+            onCreateCategory={() => {}}
+          />
+        </div>
       </main>
     </div>
   )

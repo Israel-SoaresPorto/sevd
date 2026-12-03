@@ -212,7 +212,7 @@
 - **Dependências:** T-032, T-030.
 - **Aceite:** recarregar com tema escuro não pisca branco; trocar tema atualiza classe `dark` sem reload.
 
-### [ ] T-041 — Layouts e navegação base
+### [ X ] T-041 — Layouts e navegação base
 - **Escopo:** `DashboardLayout` (Sidebar desktop, Drawer mobile), `MinimalCaptureLayout`, Toaster; **evoluir** o `router.tsx` da T-030 (sem recriá-lo) ligando as rotas aos layouts; search params tipados de `/` (`q`, `view`, `cat`, `tags`) e `/save` (`url`, `title`, `text`, `icon`, `source`) com a regra "`view` vence `cat`".
 - **Dependências:** T-030, T-040.
 - **Aceite:** `/save` **não** importa Sidebar/listagem (verificar no bundle do chunk `capture`); URL `/?view=inbox&cat=abc` normaliza para `/?view=inbox`.
