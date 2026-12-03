@@ -11,12 +11,15 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from '../ui/sidebar'
-import { Inbox, LayoutGrid, Star } from 'lucide-react'
+import { Inbox, LayoutGrid, Star, X } from 'lucide-react'
 import IconCategory from '../icon-category'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import TagBadge from '../tag-badge'
 import type { DashboardView } from '@/routes/-search-params'
+import { Button } from '../ui/button'
+import { cn } from 'cn'
 
 const categories = [
   {
@@ -54,6 +57,9 @@ const tags: string[] = [
 
 export default function AppSidebar() {
   const navigate = useNavigate()
+  const { tags: activeTags } = useSearch({ from: '/_dashboard/' })
+  const selectedTags = activeTags?.split(',') ?? []
+  const { toggleSidebar } = useSidebar()
 
   const handleAll = () => {
     navigate({
@@ -78,6 +84,16 @@ export default function AppSidebar() {
 
   return (
     <Sidebar className="w-64 border-r bg-background">
+      <Button
+        variant="ghost"
+        size="icon"
+        className="md:hidden absolute top-2 right-2"
+        onClick={toggleSidebar}
+        aria-label="Fechar menu lateral"
+      >
+        <span className="sr-only">Fechar menu lateral</span>
+        <X className="size-4" />
+      </Button>
       <SidebarHeader className="px-4 text-lg font-semibold">SEVD</SidebarHeader>
       <SidebarContent className="flex-1 overflow-y-auto">
         <SidebarGroup title="Navegação">
@@ -111,8 +127,8 @@ export default function AppSidebar() {
           </SidebarGroupAction>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuItem>
-                {categories.map((category) => (
+              {categories.map((category) => (
+                <SidebarMenuItem>
                   <SidebarMenuButton
                     key={category.title}
                     onClick={() => handleCategory(category.title)}
@@ -127,32 +143,42 @@ export default function AppSidebar() {
                       {category.count}
                     </span>
                   </SidebarMenuButton>
-                ))}
-              </SidebarMenuItem>
+                </SidebarMenuItem>
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
         <SidebarGroup title="Tags">
           <SidebarGroupLabel className="text-sm mb-2">Tags</SidebarGroupLabel>
           <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem className="flex flex-wrap gap-2">
-                {tags.map((tag) => (
-                  <Link
-                    to={'/'}
-                    search={(prev) => {
-                      const nextTags = prev.tags ? `${prev.tags},${tag}` : tag
-                      return {
-                        ...prev,
-                        tags: nextTags,
-                      }
-                    }}
-                    key={tag}
-                  >
-                    <TagBadge name={tag} className="" />
-                  </Link>
-                ))}
-              </SidebarMenuItem>
+            <SidebarMenu className="flex-row flex-wrap gap-2">
+              {tags.map((tag) => {
+                const isSelected = selectedTags.includes(tag)
+
+                return (
+                  <SidebarMenuItem className="flex flex-wrap gap-2">
+                    <Link
+                      to={'/'}
+                      search={(prev) => {
+                        const nextTags = prev.tags ? `${prev.tags},${tag}` : tag
+                        return {
+                          ...prev,
+                          tags: nextTags,
+                        }
+                      }}
+                      key={tag}
+                    >
+                      <TagBadge
+                        name={tag}
+                        className={cn(
+                          'cursor-pointer',
+                          isSelected && 'bg-primary text-primary-foreground',
+                        )}
+                      />
+                    </Link>
+                  </SidebarMenuItem>
+                )
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
