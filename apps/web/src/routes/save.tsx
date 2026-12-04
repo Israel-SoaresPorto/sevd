@@ -5,7 +5,8 @@ import { FaviconAvatar } from '@/shared/components/favicon-avatar'
 import { CategoryCombobox } from '@/shared/components/category-combobox'
 import { TagChips } from '@/shared/components/tag-chips'
 import { useState } from 'react'
-import { InputGroup } from '#/shared/components/ui/input-group'
+import Count from '#/shared/components/count'
+import { LIMITS } from '@sevd/core'
 
 const suggestionsTags = [
   'javascript',
@@ -60,7 +61,15 @@ function SaveCapturePage() {
             className="max-w-xs"
             onCreateCategory={() => {}}
           />
-          <TagChips className='max-w-xs' value={tags} suggestions={suggestionsTags} onChange={setTags} />
+          <div className="flex flex-col gap-1.5 w-full max-w-xs">
+            <Count value={tags.length} max={LIMITS.MAX_TAGS_PER_BOOKMARK} />
+            <TagChips
+              className="max-w-xs"
+              value={tags}
+              suggestions={suggestionsTags}
+              onChange={setTags}
+            />
+          </div>
         </div>
       </main>
     </div>

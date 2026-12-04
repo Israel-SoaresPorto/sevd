@@ -143,7 +143,7 @@ export function CategoryCombobox({
       <ComboboxTrigger
         id={id}
         className={cn(
-          'flex flex-row w-full items-center justify-between gap-2 rounded-md border border-input bg-background p-2 text-sm text-foreground transition-colors',
+          'min-h-11 flex flex-row w-full items-center justify-between gap-2 rounded-md border border-input bg-background p-2 text-sm text-foreground transition-colors',
           'hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none',
           'disabled:cursor-not-allowed disabled:opacity-50',
           className,
@@ -172,7 +172,7 @@ export function CategoryCombobox({
         sideOffset={4}
         className="overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-md"
       >
-        <div className="flex items-center gap-2 border-b border-border px-3">
+        <div className="min-h-11 flex items-center gap-2 border-b border-border px-3">
           <Search
             aria-hidden="true"
             className="size-4 shrink-0 text-muted-foreground"
@@ -192,7 +192,7 @@ export function CategoryCombobox({
               key={option.key}
               value={option}
               className={cn(
-                'cursor-pointer rounded-md text-sm',
+                'min-h-11 cursor-pointer rounded-md text-sm',
                 option.type === 'create' && 'font-medium text-primary',
               )}
             >
