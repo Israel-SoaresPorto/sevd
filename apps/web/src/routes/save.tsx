@@ -2,7 +2,32 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { ChevronLeft } from 'lucide-react'
 import { validateSaveSearchParams } from './-search-params'
 import { FaviconAvatar } from '@/shared/components/favicon-avatar'
-import { CategoryCombobox } from '#/shared/components/category-combobox'
+import { CategoryCombobox } from '@/shared/components/category-combobox'
+import { TagChips } from '@/shared/components/tag-chips'
+import { useState } from 'react'
+import { InputGroup } from '#/shared/components/ui/input-group'
+
+const suggestionsTags = [
+  'javascript',
+  'typescript',
+  'react',
+  'vue',
+  'angular',
+  'svelte',
+  'nodejs',
+  'express',
+  'mongodb',
+  'postgresql',
+  'mysql',
+  'graphql',
+  'restapi',
+  'webdev',
+  'frontend',
+  'backend',
+  'fullstack',
+  'css',
+  'html',
+]
 
 export const Route = createFileRoute('/save')({
   component: SaveCapturePage,
@@ -10,6 +35,8 @@ export const Route = createFileRoute('/save')({
 })
 
 function SaveCapturePage() {
+  const [tags, setTags] = useState<string[]>([])
+
   return (
     <div className="flex flex-col w-full min-h-dvh">
       <header className="flex items-center p-4 gap-8 border-b-border border-b bg-sidebar">
@@ -33,6 +60,7 @@ function SaveCapturePage() {
             className="max-w-xs"
             onCreateCategory={() => {}}
           />
+          <TagChips className='max-w-xs' value={tags} suggestions={suggestionsTags} onChange={setTags} />
         </div>
       </main>
     </div>
