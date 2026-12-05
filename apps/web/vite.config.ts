@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config'
+import { defineConfig } from 'vite'
 import { devtools } from '@tanstack/devtools-vite'
 import devServer from '@hono/vite-dev-server'
 
@@ -19,10 +19,6 @@ const config = defineConfig({
       exclude: [/^(?!\/api\/).*/],
     }),
   ],
-  test: {
-    environment: 'jsdom',
-    setupFiles: ['./tests/setup.ts'],
-  },
 })
 
 export default config

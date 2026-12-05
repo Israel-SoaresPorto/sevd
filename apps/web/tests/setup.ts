@@ -1,5 +1,6 @@
 import { cleanup } from '@testing-library/react'
-import { beforeEach, vi } from 'vitest'
+import { beforeEach, vi, afterEach } from 'vitest'
+import '@testing-library/jest-dom/vitest'
 
 const persist = vi.fn().mockResolvedValue(true)
 
@@ -30,6 +31,10 @@ const createMemoryStorage = () => {
   }
 }
 
+afterEach(() => {
+  cleanup()
+})
+
 beforeEach(() => {
   vi.unstubAllGlobals()
   vi.clearAllMocks()
@@ -40,5 +45,4 @@ beforeEach(() => {
     },
   })
   vi.stubGlobal('matchMedia', createMatchMedia(false))
-  cleanup()
 })
