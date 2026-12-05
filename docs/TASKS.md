@@ -217,8 +217,8 @@
 - **Dependências:** T-030, T-040.
 - **Aceite:** `/save` **não** importa Sidebar/listagem (verificar no bundle do chunk `capture`); URL `/?view=inbox&cat=abc` normaliza para `/?view=inbox`.
 
-### [ ] T-042 — Componentes de UI de captura
-- **Escopo:** em `ui/components/`: `CategoryCombobox` (Inbox fixo no topo, filtro por trecho sem acento/caixa, `+ Criar "<texto>"`), `TagChips` (Enter/`,`, sugestões, contador `n/5`), `FaviconAvatar` (inicial do domínio + cor determinística, `onError` fallback), `Dialog`, `Toast`.
+### [ X ] T-042 — Componentes de UI de captura
+- **Escopo:** em `ui/components/` (ou `shared/components/`): `CategoryCombobox` (Inbox fixo no topo, filtro por trecho sem acento/caixa, `+ Criar "<texto>"`), `TagChips` (Enter/`,`, sugestões), `Count` (contador `n/max`), `FaviconAvatar` (inicial do domínio + cor determinística, `onError` fallback), `Toast`. *(Adição do componente `Dialog` pivotada para a T-048.)*
 - **Fora do escopo:** chamadas a serviços (recebem dados e callbacks por props).
 - **Refs:** RF-06, RF-07, RNF-4, RNF-7.
 - **Dependências:** T-041.
@@ -254,7 +254,7 @@
 - **Aceite:** `faviconMode = 'local-only'` não gera nenhuma requisição a `/api/favicon`; imagem quebrada cai no avatar.
 
 ### [ ] T-048 — Dashboard: CRUD de links
-- **Escopo:** ações por item (favoritar, copiar URL com toast, editar abrindo o Modal com URL **somente leitura**, excluir), botão/campo "adicionar link" abrindo o Modal (RF-03), exclusão imediata com toast `Link excluído · '<Título>'` + **[ Desfazer ]** por 5 s, menu por item em telas sem hover, toasts "Link salvo"/"Link atualizado" ao fechar o Modal.
+- **Escopo:** componente `Dialog` (pivotado da T-042) para o Modal do Dashboard; ações por item (favoritar, copiar URL com toast, editar abrindo o Modal com URL **somente leitura**, excluir), botão/campo "adicionar link" abrindo o Modal (RF-03), exclusão imediata com toast `Link excluído · '<Título>'` + **[ Desfazer ]** por 5 s, menu por item em telas sem hover, toasts "Link salvo"/"Link atualizado" ao fechar o Modal.
 - **Refs:** RF-03, RF-09, RF-14.
 - **Dependências:** T-044, T-047.
 - **Aceite (componente/manual; E2E na T-061):** excluir → desfazer em 5 s restaura tudo; após 5 s o link continua excluído; copiar URL mostra toast; editar não permite alterar a URL.

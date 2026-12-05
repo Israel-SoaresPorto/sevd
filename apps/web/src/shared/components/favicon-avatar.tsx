@@ -58,7 +58,7 @@ export function FaviconAvatar({
       >
         <img
           src={proxySrc}
-          alt=""
+          alt={`Favicon para ${normalizedDomain}`}
           loading="lazy"
           decoding="async"
           className="size-full object-contain p-0.5"
@@ -71,6 +71,8 @@ export function FaviconAvatar({
   return (
     <span
       aria-hidden="true"
+      role="img"
+      title={normalizedDomain}
       className={cn(
         'inline-flex shrink-0 items-center justify-center rounded-md font-semibold select-none',
         SIZE_MAP[size],
