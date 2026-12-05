@@ -17,74 +17,78 @@ export function createCategoryService(database: SevdDatabase = db) {
       icon?: CategoryIcon,
     ) => {
       try {
-        return await database.transaction('rw', database.categories, async () => {
-          const normalizedName = normalizeCategoryName(name)
-          const categories = await categoryRepository.listAll()
-          const existingsCategory = categories.filter(
-            (category) =>
-              category.name.toLowerCase() === normalizedName.toLowerCase(),
-          )
-
-          if (
-            existingsCategory.some((category) => category.deletedAt === null)
-          ) {
-            throw new DuplicateNameError(
-              `Categoria com o nome "${normalizedName}" já existe.`,
-            )
-          } else if (
-            existingsCategory.some((category) => category.deletedAt !== null)
-          ) {
-            // Pega a categoria deletada mais recente e que foi deletada, para revivê-la com os novos dados
-            const deletedCategory = existingsCategory.reduce(
-              (latest, current) =>
-                current.updatedAt > latest.updatedAt ? current : latest,
+        return await database.transaction(
+          'rw',
+          database.categories,
+          async () => {
+            const normalizedName = normalizeCategoryName(name)
+            const categories = await categoryRepository.listAll()
+            const existingsCategory = categories.filter(
+              (category) =>
+                category.name.toLowerCase() === normalizedName.toLowerCase(),
             )
 
-            if (deletedCategory) {
+            if (
+              existingsCategory.some((category) => category.deletedAt === null)
+            ) {
+              throw new DuplicateNameError(
+                `Categoria com o nome "${normalizedName}" já existe.`,
+              )
+            } else if (
+              existingsCategory.some((category) => category.deletedAt !== null)
+            ) {
+              // Pega a categoria deletada mais recente e que foi deletada, para revivê-la com os novos dados
+              const deletedCategory = existingsCategory.reduce(
+                (latest, current) =>
+                  current.updatedAt > latest.updatedAt ? current : latest,
+              )
+
+              if (deletedCategory) {
+                const now = Date.now()
+
+                const updatedCategory = {
+                  ...deletedCategory,
+                  name: normalizedName,
+                  color: color ?? getDeterministicColor(normalizedName),
+                  icon: icon ?? 'Folder', // Define um ícone padrão caso não seja fornecido
+                  deletedAt: null, // Revive a categoria
+                  createdAt: now,
+                  updatedAt: now,
+                }
+
+                await categoryRepository.put(updatedCategory)
+
+                // Remove as categorias deletadas com o mesmo nome, exceto a que foi revivida
+                const categoriesToRemove = existingsCategory.filter(
+                  (category) =>
+                    category.id !== updatedCategory.id &&
+                    category.deletedAt !== null,
+                )
+
+                for (const category of categoriesToRemove) {
+                  await categoryRepository.remove(category.id)
+                }
+
+                return updatedCategory
+              }
+            } else {
               const now = Date.now()
 
-              const updatedCategory = {
-                ...deletedCategory,
+              const newCategory = {
+                id: crypto.randomUUID(),
                 name: normalizedName,
                 color: color ?? getDeterministicColor(normalizedName),
                 icon: icon ?? 'Folder', // Define um ícone padrão caso não seja fornecido
-                deletedAt: null, // Revive a categoria
                 createdAt: now,
                 updatedAt: now,
+                deletedAt: null,
               }
 
-              await categoryRepository.put(updatedCategory)
-
-              // Remove as categorias deletadas com o mesmo nome, exceto a que foi revivida
-              const categoriesToRemove = existingsCategory.filter(
-                (category) =>
-                  category.id !== updatedCategory.id &&
-                  category.deletedAt !== null,
-              )
-
-              for (const category of categoriesToRemove) {
-                await categoryRepository.remove(category.id)
-              }
-
-              return updatedCategory
+              await categoryRepository.add(newCategory)
+              return newCategory
             }
-          } else {
-            const now = Date.now()
-
-            const newCategory = {
-              id: crypto.randomUUID(),
-              name: normalizedName,
-              color: color ?? getDeterministicColor(normalizedName),
-              icon: icon ?? 'Folder', // Define um ícone padrão caso não seja fornecido
-              createdAt: now,
-              updatedAt: now,
-              deletedAt: null,
-            }
-
-            await categoryRepository.add(newCategory)
-            return newCategory
-          }
-        })
+          },
+        )
       } catch (error) {
         if (error instanceof DuplicateNameError) {
           throw error
@@ -92,6 +96,12 @@ export function createCategoryService(database: SevdDatabase = db) {
 
         throw error
       }
+    },
+    listActiveCategories: async () => {
+      const categories = await categoryRepository.listAll()
+      return categories
+        .filter((category) => category.deletedAt === null)
+        .sort((a, b) => a.name.localeCompare(b.name, "pt-BR", { sensitivity: 'base' }))
     },
     updateCategory: async (
       id: string,
@@ -182,3 +192,5 @@ export function createCategoryService(database: SevdDatabase = db) {
     },
   }
 }
+
+export const categoryService = createCategoryService(db)

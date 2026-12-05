@@ -44,6 +44,7 @@ describe('CategoryService', () => {
       expect(createdCategoryFromDb?.color).toBe(color)
       expect(createdCategoryFromDb?.icon).toBe(icon)
     })
+
     it('lança DuplicateNameError ao tentar criar uma categoria com um nome existente', async () => {
       const { name, color, icon } = categoryInput
 
@@ -53,6 +54,7 @@ describe('CategoryService', () => {
         categoryService.createCategory(name, color, icon),
       ).rejects.toThrow('Categoria com o nome "Nova Categoria" já existe.')
     })
+
     it('revive uma categoria deletada com o mesmo nome, atualizando seus dados', async () => {
       const { name, color, icon } = categoryInput
 
@@ -122,6 +124,57 @@ describe('CategoryService', () => {
 
       expect(remainingCategories.length).toBe(1)
       expect(remainingCategories[0].id).toBe(revivedCategoryId)
+    })
+  })
+
+  describe('listActiveCategories', () => {
+    const categories: Category[] = [
+      {
+        id: crypto.randomUUID(),
+        name: 'Categoria Ativa 1',
+        color: 'blue',
+        icon: 'Folder',
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        deletedAt: null,
+      },
+      {
+        id: crypto.randomUUID(),
+        name: 'Categoria Ativa 2',
+        color: 'emerald',
+        icon: 'Database',
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        deletedAt: null,
+      }
+    ]
+
+    beforeEach(async () => {
+      // Adiciona categorias ativas e deletadas ao banco de dados
+      await testDb.categories.bulkAdd([
+        ...categories,
+        {
+          id: crypto.randomUUID(),
+          name: 'Categoria Deletada',
+          color: 'cyan',
+          icon: 'Folder',
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          deletedAt: Date.now(), // Marca como deletada
+        },
+      ])
+    })
+
+    it('retorna apenas categorias ativas (não deletadas)', async () => {
+      const activeCategories = await categoryService.listActiveCategories()
+
+      expect(activeCategories.length).toBe(2)
+      expect(activeCategories).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ name: 'Categoria Ativa 1' }),
+          expect.objectContaining({ name: 'Categoria Ativa 2' }),
+        ]),
+      )
     })
   })
 
