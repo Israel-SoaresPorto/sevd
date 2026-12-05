@@ -5,9 +5,15 @@ import { userEvent } from '@testing-library/user-event'
 import { TagChips } from '@/shared/components/tag-chips'
 import { LIMITS } from '@sevd/core'
 
-function ControlledTagChips({ initialTags = [] }: { initialTags?: string[] }) {
+function ControlledTagChips({
+  initialTags = [],
+  suggestions = [],
+}: {
+  initialTags?: string[]
+  suggestions?: string[]
+}) {
   const [tags, setTags] = useState<string[]>(initialTags)
-  return <TagChips value={tags} onChange={setTags} />
+  return <TagChips value={tags} onChange={setTags} suggestions={suggestions} />
 }
 
 function TagChipsWithError({ initialTags = [] }: { initialTags?: string[] }) {
@@ -76,7 +82,7 @@ describe('TagChips', () => {
   it('não adiciona tags duplicadas', async () => {
     const user = userEvent.setup()
     const { getByRole, queryAllByLabelText } = render(
-      <ControlledTagChips initialTags={['tagDuplicada']} />,
+      <ControlledTagChips initialTags={['tagduplicada']} />,
     )
 
     const input = getByRole('combobox')
@@ -84,7 +90,7 @@ describe('TagChips', () => {
     await user.type(input, 'tagDuplicada')
     await user.keyboard('{Enter}')
 
-    const tags = queryAllByLabelText('Tag tagDuplicada')
+    const tags = queryAllByLabelText(/^Tag/)
     expect(tags.length).toBe(1)
   })
 
@@ -139,9 +145,9 @@ describe('TagChips', () => {
       />,
     )
 
-    const input = getByRole('combobox') as HTMLInputElement
+    const input = getByRole('combobox')
 
-    expect(input.disabled).toBe(true)
+    expect(input).toBeDisabled()
   })
 
   it('não adiciona tags que excedam o limite de caracteres', async () => {
@@ -161,19 +167,78 @@ describe('TagChips', () => {
   it('exibe uma mensagem de erro quando o limite de tags é atingido', async () => {
     const user = userEvent.setup()
     const { getByRole } = render(
-      <TagChipsWithError
-        initialTags={['tag1', 'tag2', 'tag3', 'tag4', 'tag5']}
-      />,
+      <TagChipsWithError initialTags={['tag1', 'tag2', 'tag3', 'tag4']} />,
     )
 
     const input = getByRole('combobox')
 
-    await user.type(input, 'tag6')
-    await user.keyboard('{Enter}')
+    await user.click(input)
+    await user.paste('tag5,tag6,')
 
     const errorMessage = getByRole('alert')
     expect(errorMessage).toHaveTextContent(
       `Limite de ${LIMITS.MAX_TAGS_PER_BOOKMARK} tags atingido.`,
     )
+  })
+
+  it('exibe uma mensagem de erro quando uma tag excede o limite de caracteres', async () => {
+    const user = userEvent.setup()
+    const { getByRole } = render(<TagChipsWithError />)
+
+    const input = getByRole('combobox')
+
+    await user.type(input, 'a'.repeat(LIMITS.TAG_MAX_LENGTH + 1))
+    await user.keyboard('{Enter}')
+
+    const errorMessage = getByRole('alert')
+    expect(errorMessage).toHaveTextContent(
+      `Cada tag pode ter no máximo ${LIMITS.TAG_MAX_LENGTH} caracteres.`,
+    )
+  })
+
+  it('exibe sugestões de tags ao digitar', async () => {
+    const user = userEvent.setup()
+    const { getByRole, getByText } = render(
+      <ControlledTagChips suggestions={['tag1', 'tag2', 'tag3']} />,
+    )
+
+    const input = getByRole('combobox')
+
+    await user.type(input, 't')
+
+    await expect(getByText('#tag1')).toBeDefined()
+  })
+
+  it('adiciona uma tag sugerida ao clicar nela', async () => {
+    const user = userEvent.setup()
+    const { getByRole, getByText, getByLabelText } = render(
+      <ControlledTagChips suggestions={['tag1', 'tag2', 'tag3']} />,
+    )
+
+    const input = getByRole('combobox')
+
+    await user.type(input, 't')
+
+    const suggestion = getByText('#tag1')
+    await user.click(suggestion)
+
+    expect(getByLabelText('Tag tag1')).toBeDefined()
+  })
+
+  it('navega pelas sugestões usando as setas do teclado e adiciona a tag selecionada ao pressionar Enter', async () => {
+    const user = userEvent.setup()
+    const { getByRole, getByLabelText } = render(
+      <ControlledTagChips suggestions={['tag1', 'tag2', 'tag3']} />,
+    )
+
+    const input = getByRole('combobox')
+
+    await user.type(input, 't')
+
+    await user.keyboard('{ArrowDown}')
+    await user.keyboard('{ArrowDown}')
+    await user.keyboard('{Enter}')
+
+    expect(getByLabelText('Tag tag2')).toBeDefined()
   })
 })

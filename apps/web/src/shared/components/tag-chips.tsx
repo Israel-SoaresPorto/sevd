@@ -92,7 +92,6 @@ export function TagChips({
 
     if (next.includes(',')) {
       const parts = next.split(',')
-      const lastPart = parts.pop() ?? ''
       let nextTags = [...value]
 
       for (const part of parts) {
@@ -116,7 +115,7 @@ export function TagChips({
       if (nextTags.length !== value.length) {
         onChange(nextTags)
       }
-      setInputValue(lastPart)
+      setInputValue('')
       setActiveIndex(-1)
       return
     }
@@ -176,6 +175,15 @@ export function TagChips({
     if (event.key === 'Backspace' && inputValue === '' && value.length > 0) {
       event.preventDefault()
       removeTag(value[value.length - 1])
+    }
+  }
+
+  const handlePaste = (event: React.ClipboardEvent<HTMLInputElement>) => {
+    const pastedText = event.clipboardData.getData('text')
+
+    if (pastedText.includes(',')) {
+      event.preventDefault()
+      handleInputChange(inputValue + pastedText)
     }
   }
 
@@ -240,6 +248,7 @@ export function TagChips({
             setIsOpen(false)
             setActiveIndex(-1)
           }}
+          onPaste={handlePaste}
           className="min-h-9 min-w-28 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
         />
       </div>
