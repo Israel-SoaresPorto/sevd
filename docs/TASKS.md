@@ -224,7 +224,7 @@
 - **Dependências:** T-041.
 - **Aceite:** teclado completo (`Esc` fecha dropdown); alvos ≥ 44 px; tag > 20 chars truncada/rejeitada; 6ª tag bloqueada mostrando "5/5".
 
-### [ ] T-043 — Cliente de metadata
+### [ X ] T-043 — Cliente de metadata
 - **Escopo:** `data/remote/metadata.client.ts` com `fetch('/api/metadata?url=…')`, `AbortController`, timeout curto, retorno `null` em qualquer falha/offline; respeita `fetchMetadata` (decisão no serviço/feature, não aqui).
 - **Dependências:** T-025, T-032.
 - **Aceite (teste com fetch mockado):** offline/erro/`title: null` → `null` sem lançar; cancelável.

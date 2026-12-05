@@ -38,6 +38,7 @@ afterEach(() => {
 beforeEach(() => {
   vi.unstubAllGlobals()
   vi.clearAllMocks()
+  vi.stubGlobal('fetch', vi.fn<typeof fetch>())
   vi.stubGlobal('localStorage', createMemoryStorage())
   vi.stubGlobal('navigator', {
     storage: {
