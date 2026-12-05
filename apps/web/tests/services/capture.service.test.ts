@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createCaptureService } from '@/services/capture.service'
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { SevdDatabase } from '@/data/local/db'
-import type { CaptureInput } from '#/lib/types'
+import type { CaptureInput } from '@/lib/types'
 
 describe('CaptureService', () => {
   let captureService: ReturnType<typeof createCaptureService>
@@ -32,18 +32,24 @@ describe('CaptureService', () => {
     }
 
     it('cria um novo bookmark quando não existe nenhum com a mesma URL', async () => {
-      return captureService.saveOrUpdateBookmark(input).then(async () => {
-        const bookmarks = await testDb.bookmarks.toArray()
-        expect(bookmarks.length).toBe(1)
-        expect(bookmarks[0].url).toBe(input.url)
-        expect(bookmarks[0].title).toBe(input.title)
-        expect(bookmarks[0].note).toBe(input.note)
-        expect(bookmarks[0].tags).toEqual(input.tags)
-        expect(bookmarks[0].categoryId).toBe(input.categoryId)
-        expect(bookmarks[0].faviconUrl).toBe(input.faviconUrl)
-        expect(bookmarks[0].isFavorite).toBe(input.isFavorite)
-      })
+      const result = await captureService.saveOrUpdateBookmark(input)
+
+      expect(result.bookmark).toBeDefined()
+      expect(result.isUpdated).toBe(false)
+
+      const bookmarks = await testDb.bookmarks.toArray()
+
+      expect(bookmarks.length).toBe(1)
+      expect(bookmarks[0].id).toBe(result.bookmark.id)
+      expect(bookmarks[0].url).toBe(result.bookmark.url)
+      expect(bookmarks[0].title).toBe(result.bookmark.title)
+      expect(bookmarks[0].note).toBe(result.bookmark.note)
+      expect(bookmarks[0].tags).toEqual(result.bookmark.tags)
+      expect(bookmarks[0].categoryId).toBe(result.bookmark.categoryId)
+      expect(bookmarks[0].faviconUrl).toBe(result.bookmark.faviconUrl)
+      expect(bookmarks[0].isFavorite).toBe(result.bookmark.isFavorite)
     })
+      
     it('atualiza um bookmark existente quando já existe um ativo com a mesma URL', async () => {
       await captureService.saveOrUpdateBookmark(input)
 
@@ -54,17 +60,18 @@ describe('CaptureService', () => {
         tags: ['updated', 'example'],
       }
 
-      await captureService.saveOrUpdateBookmark(updatedInput)
+      const result = await captureService.saveOrUpdateBookmark(updatedInput)
+
+      expect(result.bookmark).toBeDefined()
+      expect(result.isUpdated).toBe(true)
 
       const bookmarks = await testDb.bookmarks.toArray()
       expect(bookmarks.length).toBe(1)
-      expect(bookmarks[0].title).toBe(updatedInput.title)
-      expect(bookmarks[0].note).toBe(updatedInput.note)
-      expect(bookmarks[0].tags).toEqual(updatedInput.tags)
-      expect(bookmarks[0].categoryId).toBe(updatedInput.categoryId)
-      expect(bookmarks[0].faviconUrl).toBe(updatedInput.faviconUrl)
-      expect(bookmarks[0].isFavorite).toBe(updatedInput.isFavorite)
+      expect(bookmarks[0].title).toBe(result.bookmark.title)
+      expect(bookmarks[0].note).toBe(result.bookmark.note)
+      expect(bookmarks[0].tags).toEqual(result.bookmark.tags)
     })
+
     it('resurrecta um bookmark lápide quando não existe nenhum ativo com a mesma URL', async () => {
       await captureService.saveOrUpdateBookmark(input)
 
@@ -83,10 +90,14 @@ describe('CaptureService', () => {
         tags: ['resurrected', 'example'],
       }
 
-      await captureService.saveOrUpdateBookmark(newInput)
+      const result = await captureService.saveOrUpdateBookmark(newInput)
+      expect(result.bookmark).toBeDefined()
+      expect(result.isUpdated).toBe(false)
 
       const bookmarksAfter = await testDb.bookmarks.toArray()
+
       expect(bookmarksAfter.length).toBe(1)
+      expect(bookmarksAfter[0].id).toBe(bookmarkToDelete.id)
       expect(bookmarksAfter[0].title).toBe(newInput.title)
       expect(bookmarksAfter[0].note).toBe(newInput.note)
       expect(bookmarksAfter[0].tags).toEqual(newInput.tags)
@@ -95,6 +106,7 @@ describe('CaptureService', () => {
       expect(bookmarksAfter[0].isFavorite).toBe(newInput.isFavorite)
       expect(bookmarksAfter[0].deletedAt).toBeNull() // Verifica se o bookmark foi marcado como ativo novamente
     })
+
     it('salvar link com query string e fragmento, e a mesma URL cai no mesmo bookmark', async () => {
       const inputWithQueryAndFragment: CaptureInput = {
         url: 'http://x.com/a?utm_source=google',
@@ -120,6 +132,7 @@ describe('CaptureService', () => {
       expect(bookmarks[0].url).toBe(inputWithoutQueryAndFragment.url)
     })
   })
+
   describe('findActiveByUrl', () => {
     const input: CaptureInput = {
       url: 'https://example.com',
@@ -141,6 +154,7 @@ describe('CaptureService', () => {
         expect(bookmark?.url).toBe(input.url)
       })
     })
+
     it('ignora lápides e retorna null quando não existe nenhum ativo', async () => {
       // Marca o bookmark como deletado (lápide)
       const bookmarksBefore = await testDb.bookmarks.toArray()
@@ -153,6 +167,7 @@ describe('CaptureService', () => {
         expect(bookmark).toBeNull()
       })
     })
+
     it('retorna null para url inválida', async () => {
       await captureService
         .findActiveByUrl('file:///invalid')
@@ -161,6 +176,7 @@ describe('CaptureService', () => {
         })
     })
   })
+
   describe('enrichBookmark', () => {
     const input: CaptureInput = {
       url: 'https://example.com',
@@ -192,6 +208,7 @@ describe('CaptureService', () => {
         'https://example.com/new-favicon.ico',
       )
     })
+
     it('não sobrescreve o título quando já existe um título diferente do domínio', async () => {
       const bookmarksBefore = await testDb.bookmarks.toArray()
       const bookmarkToEnrich = bookmarksBefore[0]

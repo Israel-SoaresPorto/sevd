@@ -28,8 +28,10 @@ export function createCaptureService(database: SevdDatabase = db) {
     saveOrUpdateBookmark: async (input: CaptureInput) => {
       const normalizedData = normalizeCaptureData(input)
 
-      try {
-        await database.transaction('rw', database.bookmarks, async () => {
+      const result = await database.transaction(
+        'rw',
+        database.bookmarks,
+        async () => {
           const matches = await bookmarkRepository.findByNormalizedUrl(
             normalizedData.normalizedUrl,
           )
@@ -47,6 +49,11 @@ export function createCaptureService(database: SevdDatabase = db) {
             }
 
             await bookmarkRepository.put(updatedData)
+
+            return {
+              bookmark: updatedData,
+              isUpdated: true,
+            }
           } else if (!active && tombstones.length > 0) {
             // recupera o bookmark lápide mais recente e atualiza com os novos dados
             const latestTombstone = tombstones.reduce((latest, current) =>
@@ -72,24 +79,37 @@ export function createCaptureService(database: SevdDatabase = db) {
             }
 
             await bookmarkRepository.put(resurrected)
-            return resurrected
+
+            return {
+              bookmark: resurrected,
+              isUpdated: false,
+            }
           } else {
-            // Cria um novo bookmark
-            await bookmarkRepository.add({
+            const now = Date.now()
+
+            const newBookmark: Bookmark = {
               ...normalizedData,
               id: crypto.randomUUID(),
               normalizedUrl: normalizedData.normalizedUrl,
-              createdAt: Date.now(),
-              updatedAt: Date.now(),
-              deletedAt: null, // Marca como ativo
-            })
-          }
-        })
+              createdAt: now,
+              updatedAt: now,
+              deletedAt: null,
+            }
 
-        await ensurePersistentStorage()
-      } catch (error) {
-        console.error('Erro ao salvar ou atualizar o bookmark:', error)
-      }
+            // Cria um novo bookmark
+            await bookmarkRepository.add(newBookmark)
+
+            return {
+              bookmark: newBookmark,
+              isUpdated: false,
+            }
+          }
+        },
+      )
+
+      await ensurePersistentStorage()
+
+      return result
     },
     findActiveByUrl: async (rawUrl: string) => {
       if (!isValidHttpUrl(rawUrl)) {
@@ -114,7 +134,7 @@ export function createCaptureService(database: SevdDatabase = db) {
           return
         }
 
-        const trimmedTitle = metadata.title?.trim();
+        const trimmedTitle = metadata.title?.trim()
         const nextTitle =
           trimmedTitle && bookmark.title === bookmark.domain
             ? truncateText(trimmedTitle, LIMITS.TITLE_MAX_LENGTH)
@@ -124,7 +144,10 @@ export function createCaptureService(database: SevdDatabase = db) {
             ? metadata.faviconUrl
             : bookmark.faviconUrl
 
-        if (nextTitle === bookmark.title && nextFavicon === bookmark.faviconUrl) {
+        if (
+          nextTitle === bookmark.title &&
+          nextFavicon === bookmark.faviconUrl
+        ) {
           return
         }
 
@@ -140,3 +163,5 @@ export function createCaptureService(database: SevdDatabase = db) {
     },
   }
 }
+
+export const captureService = createCaptureService(db)
