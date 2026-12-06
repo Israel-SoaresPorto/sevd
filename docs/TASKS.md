@@ -235,7 +235,7 @@
 - **Dependências:** T-033, T-034, T-042, T-043.
 - **Aceite (componente/manual; E2E na T-061):** digitar no título antes da resposta tardia mantém o texto do usuário; offline salva com domínio como título; link ativo existente mostra "Já salvo".
 
-### [ ] T-045 — Rota `/save` (captura externa)
+### [ X ] T-045 — Rota `/save` (captura externa)
 - **Escopo:** extração via `share-extractor`; URL inválida → aviso + botão para `/` (RF-04); pós-salvar: `source=bookmarklet` → `window.close()` após ~1,2 s + botão "Fechar janela"; Share Target → botões "Abrir meus links" e "Fechar". Não depende de `window.opener`.
 - **Refs:** RF-01, RF-02, RF-04, RF-09, RF-10.
 - **Dependências:** T-044, T-013.
