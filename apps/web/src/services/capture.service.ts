@@ -5,8 +5,13 @@ import { createBookmarksRepository } from '@/data/local/repositories/bookmarks'
 import { normalizeCaptureData } from '@/lib/capture'
 import { isValidHttpUrl, normalizeUrl, LIMITS, truncateText } from '@sevd/core'
 import type { Bookmark } from '@sevd/core'
+import { metadataClient } from '@/data/remote/metadata'
+import type { FetchMetadataOptions } from '@/data/remote/metadata'
 
-export function createCaptureService(database: SevdDatabase = db) {
+export function createCaptureService(
+  database: SevdDatabase = db,
+  metadataFetcher = metadataClient,
+) {
   const bookmarkRepository = createBookmarksRepository(database)
   let persistentStorageGranted = false
 
@@ -161,7 +166,10 @@ export function createCaptureService(database: SevdDatabase = db) {
         await bookmarkRepository.put(updatedBookmark)
       })
     },
+    fetchMetadata: async (url: string, options?: FetchMetadataOptions) => {
+      return await metadataFetcher.fetchMetadata(url, options)
+    },
   }
 }
 
-export const captureService = createCaptureService(db)
+export const captureService = createCaptureService(db, metadataClient)
