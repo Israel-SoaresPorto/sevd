@@ -229,7 +229,7 @@
 - **Dependências:** T-025, T-032.
 - **Aceite (teste com fetch mockado):** offline/erro/`title: null` → `null` sem lançar; cancelável.
 
-### [ ] T-044 — Formulário de captura (componente único)
+### [ X ] T-044 — Formulário de captura (componente único)
 - **Escopo:** `features/capture/CaptureForm` usado em `/save` e no Modal: título (≤ 200, fallback domínio), nota (≤ 280), categoria, tags, favorito, validação inline de URL; botão **Salvar habilitado imediatamente**; fluxo de `/api/metadata` com `isTitleDirty` e Caso B (salvar antes da resposta → `enrichBookmark`); pílula **"Já salvo"** + botão **"Atualizar Link"** e pré-preenchimento de nota nova; `Ctrl+Enter` salva; teclado virtual não cobre o botão.
 - **Refs:** RF-03, RF-05, RF-08, RF-10, A§7.2.
 - **Dependências:** T-033, T-034, T-042, T-043.

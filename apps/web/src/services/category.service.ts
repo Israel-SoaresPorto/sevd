@@ -3,7 +3,7 @@ import type { SevdDatabase } from '@/data/local/db'
 import { db } from '@/data/local/db'
 import { createCategoriesRepository } from '@/data/local/repositories/categories'
 import { DuplicateNameError, getDeterministicColor } from '@sevd/core'
-import type { CategoryIcon, ColorToken } from '@sevd/core'
+import type { Category, CategoryIcon, ColorToken } from '@sevd/core'
 import { createBookmarksRepository } from '#/data/local/repositories/bookmarks'
 
 export function createCategoryService(database: SevdDatabase = db) {
@@ -15,7 +15,7 @@ export function createCategoryService(database: SevdDatabase = db) {
       name: string,
       color?: ColorToken,
       icon?: CategoryIcon,
-    ) => {
+    ): Promise<Category | undefined> => {
       try {
         return await database.transaction(
           'rw',

@@ -7,6 +7,8 @@ import { TagChips } from '@/shared/components/tag-chips'
 import { useState } from 'react'
 import Count from '#/shared/components/count'
 import { LIMITS } from '@sevd/core'
+import type { Category } from '@sevd/core'
+import CaptureForm from '#/features/capture/components/capture-form'
 
 const suggestionsTags = [
   'javascript',
@@ -30,6 +32,36 @@ const suggestionsTags = [
   'html',
 ]
 
+const predefinedCategories: Category[] = [
+  {
+    id: '1',
+    name: 'Technology',
+    color: 'blue',
+    icon: 'Code',
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    deletedAt: null,
+  },
+  {
+    id: '2',
+    name: 'Design',
+    color: 'indigo',
+    icon: 'Palette',
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    deletedAt: null,
+  },
+  {
+    id: '3',
+    name: 'Productivity',
+    color: 'rose',
+    icon: 'Layers',
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    deletedAt: null,
+  },
+]
+
 export const Route = createFileRoute('/save')({
   component: SaveCapturePage,
   validateSearch: validateSaveSearchParams,
@@ -37,6 +69,24 @@ export const Route = createFileRoute('/save')({
 
 function SaveCapturePage() {
   const [tags, setTags] = useState<string[]>([])
+  const [categories, setCategories] = useState<Category[]>(predefinedCategories)
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(
+    null,
+  )
+
+  const handleCreateCategory = (categoryName: string) => {
+    const newCategory: Category = {
+      id: (categories.length + 1).toString(),
+      name: categoryName,
+      color: 'emerald',
+      icon: 'Folder',
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      deletedAt: null,
+    }
+    setCategories([...categories, newCategory])
+    setSelectedCategoryId(newCategory.id)
+  }
 
   return (
     <div className="flex flex-col w-full min-h-dvh">
@@ -51,25 +101,15 @@ function SaveCapturePage() {
         <span className="text-xl font-bold">SEVD</span>
         <p>Salvar links</p>
       </header>
-      <main className="flex-1 overflow-y-auto p-4">
-        <div className="flex flex-col items-center justify-center gap-4 bg-sidebar p-4 rounded-md border border-border">
-          <FaviconAvatar domain="github.com" faviconMode="proxy" />
-          <CategoryCombobox
-            categories={[]}
-            onChange={() => {}}
-            value={'Technology'}
-            className="max-w-xs"
-            onCreateCategory={() => {}}
+      <main className="flex-1 overflow-y-auto p-4 flex flex-col items-center justify-center gap-4">
+        <div className="w-full max-w-3xl flex flex-col items-center justify-center gap-4 bg-sidebar p-4 rounded-md border border-border">
+          <CaptureForm
+            mode="external"
+            className="w-full"
+            onSaved={(result) => {
+              console.log('Bookmark saved:', result)
+            }}
           />
-          <div className="flex flex-col gap-1.5 w-full max-w-xs">
-            <Count value={tags.length} max={LIMITS.MAX_TAGS_PER_BOOKMARK} />
-            <TagChips
-              className="max-w-xs"
-              value={tags}
-              suggestions={suggestionsTags}
-              onChange={setTags}
-            />
-          </div>
         </div>
       </main>
     </div>
