@@ -247,7 +247,7 @@
 - **Dependências:** T-035, T-041.
 - **Aceite (componente/manual; E2E na T-061):** filtros sobrevivem a reload; voltar/avançar funciona; múltiplas tags em AND; busca ignora acentos.
 
-### [ ] T-047 — Dashboard: listagem
+### [ X ] T-047 — Dashboard: listagem
 - **Escopo:** Cards e Lista Compacta (favicon via `/api/favicon` ou avatar local conforme `faviconMode`, título abre em nova aba com `rel="noopener noreferrer"`, badge de domínio, nota, categoria, até 2 tags + `+N`, data pt-BR), alternância `viewMode`, ordenação `sortBy` (RF-16), empty states distintos (coleção vazia × busca sem resultado).
 - **Refs:** RF-13, RF-16.
 - **Dependências:** T-046.

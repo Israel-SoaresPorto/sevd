@@ -1,54 +1,205 @@
+import { useMemo } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { Filter, LayoutGrid, Menu, Plus, X } from 'lucide-react'
+import type { UserPreferences } from '@sevd/core'
+import { bookmarkService } from '@/services/bookmark.service'
+import { categoryService } from '@/services/category.service'
+import { Badge } from '@/shared/components/ui/badge'
 import { Button } from '@/shared/components/ui/button'
-import { Filter, LayoutGrid, Menu, Plus, Search } from 'lucide-react'
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from '@/shared/components/ui/input-group'
 import {
   NativeSelect,
   NativeSelectOption,
 } from '@/shared/components/ui/native-select'
 import AppHeader from '@/shared/components/layout/app-header'
+import usePreferences from '@/features/preferences/hooks/use-preferences'
+import { useDashboardFilters } from '@/features/dashboard/hooks/use-dashboard-filters'
+import { DashboardSearchBar } from '@/features/dashboard/components/dashboard-search-bar'
+import { BookmarksList } from './bookmarks-list'
+import { cn } from '@/lib/utils'
 
 export default function BookmarksPage() {
+  const { preferences, updatePreferences } = usePreferences()
+  const {
+    q,
+    view,
+    cat,
+    selectedTags,
+    hasActiveFilters,
+    setSearchQuery,
+    selectAll,
+    selectView,
+    selectCategory,
+    toggleTag,
+    clearAllFilters,
+  } = useDashboardFilters()
+
+  const categories = useLiveQuery(
+    () => categoryService.listActiveCategories(),
+    [],
+    [],
+  )
+
+  const categoryById = useMemo(
+    () => new Map(categories.map((category) => [category.id, category])),
+    [categories],
+  )
+
+  const tagsKey = selectedTags.join(',')
+  const bookmarks = useLiveQuery(
+    () =>
+      bookmarkService.queryBookmarks({
+        q: q || undefined,
+        view,
+        cat,
+        tags: selectedTags.length > 0 ? selectedTags : undefined,
+        sortBy: preferences.sortBy,
+      }),
+    [q, view, cat, tagsKey, preferences.sortBy],
+  )
+
+  const activeCategory = cat ? (categoryById.get(cat) ?? null) : null
+
+  const headingLabel =
+    view === 'inbox'
+      ? 'Inbox'
+      : view === 'favorites'
+        ? 'Favoritos'
+        : activeCategory
+          ? activeCategory.name
+          : 'Todos os Links'
+
+  const handleCategoryClick = (categoryId: string | null) => {
+    if (categoryId) {
+      selectCategory(categoryId)
+    } else {
+      selectView('inbox')
+    }
+  }
+
   return (
-    <div className="flex flex-col w-full">
+    <div className="flex w-full flex-col">
       <AppHeader className="flex items-center justify-between gap-4">
-        <InputGroup className="bg-muted w-full max-w-md">
-          <InputGroupInput
-            type="text"
-            placeholder="Buscar por título, dominio, ou nota"
-            className=""
-          />
-          <InputGroupAddon>
-            <Search className="size-4 text-muted-foreground" />
-          </InputGroupAddon>
-        </InputGroup>
+        <DashboardSearchBar value={q} onChange={setSearchQuery} />
         <div>
-          <Button>
-            <Plus className="size-4" />
+          <Button type="button" className="min-h-11">
+            <Plus aria-hidden="true" className="size-4" />
             <span className="hidden sm:block">Novo Link</span>
           </Button>
         </div>
       </AppHeader>
-      <main className="flex-1 overflow-y-auto px-4 @container">
-        <section className="flex flex-col @xl:flex-row items-start @xl:items-center gap-4 @xl:justify-between py-2">
-          <div className="flex items-center gap-2">
-            <Filter className="size-4 text-muted-foreground" />
-            <span className="text-sm">Filtros ativos</span>
-          </div>
-          <div className="w-full @xl:w-auto flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1 bg-muted p-1 rounded-md">
-              <Button variant="outline" size="icon-sm">
-                <LayoutGrid className="size-4" />
+
+      <main className="flex-1 overflow-y-auto @container">
+        <section className="flex flex-col items-start gap-3 p-3 @xl:flex-row @xl:items-center @xl:justify-between border-b border-border">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+              <Filter aria-hidden="true" className="size-4" />
+              <span>{headingLabel}</span>
+            </div>
+
+            {q && (
+              <Badge variant="secondary" className="gap-1">
+                <span>Busca: &ldquo;{q}&rdquo;</span>
+                <button
+                  type="button"
+                  aria-label="Remover filtro de busca"
+                  onClick={() => setSearchQuery('')}
+                  className="inline-flex items-center rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                >
+                  <X aria-hidden="true" className="size-3" />
+                </button>
+              </Badge>
+            )}
+
+            {(view || activeCategory) && (
+              <Badge variant="secondary" className="gap-1">
+                <span>
+                  {view === 'inbox'
+                    ? 'Inbox'
+                    : view === 'favorites'
+                      ? 'Favoritos'
+                      : activeCategory?.name}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Remover filtro de visão"
+                  onClick={selectAll}
+                  className="inline-flex items-center rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                >
+                  <X aria-hidden="true" className="size-3" />
+                </button>
+              </Badge>
+            )}
+
+            {selectedTags.map((tag) => (
+              <Badge key={tag} variant="secondary" className="gap-1">
+                <span>#{tag}</span>
+                <button
+                  type="button"
+                  aria-label={`Remover filtro da tag ${tag}`}
+                  onClick={() => toggleTag(tag)}
+                  className="inline-flex items-center rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                >
+                  <X aria-hidden="true" className="size-3" />
+                </button>
+              </Badge>
+            ))}
+
+            {hasActiveFilters && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={clearAllFilters}
+                className="min-h-8 text-xs text-muted-foreground"
+              >
+                Limpar filtros
               </Button>
-              <Button variant="ghost" size="icon-sm">
-                <Menu className="size-4" />
+            )}
+          </div>
+
+          <div className="flex w-full items-center justify-between gap-2 @xl:w-auto">
+            <div
+              role="group"
+              aria-label="Modo de visualização"
+              className="flex items-center gap-1 rounded-md bg-muted p-1"
+            >
+              <Button
+                type="button"
+                variant={preferences.viewMode === 'cards' ? 'outline' : 'ghost'}
+                size="icon-sm"
+                aria-label="Visualização em cards"
+                aria-pressed={preferences.viewMode === 'cards'}
+                onClick={() => updatePreferences({ viewMode: 'cards' })}
+              >
+                <LayoutGrid aria-hidden="true" className="size-4" />
+              </Button>
+              <Button
+                type="button"
+                variant={
+                  preferences.viewMode === 'compact' ? 'outline' : 'ghost'
+                }
+                size="icon-sm"
+                aria-label="Visualização compacta"
+                aria-pressed={preferences.viewMode === 'compact'}
+                onClick={() => updatePreferences({ viewMode: 'compact' })}
+              >
+                <Menu aria-hidden="true" className="size-4" />
               </Button>
             </div>
-            <NativeSelect className="bg-muted text-sm">
-              <NativeSelectOption value="recent">Recentes</NativeSelectOption>
+
+            <NativeSelect
+              aria-label="Ordenar links"
+              value={preferences.sortBy}
+              onChange={(event) =>
+                updatePreferences({
+                  sortBy: event.target.value as UserPreferences['sortBy'],
+                })
+              }
+              className="bg-muted text-sm"
+            >
+              <NativeSelectOption value="newest">
+                Mais recentes
+              </NativeSelectOption>
               <NativeSelectOption value="oldest">
                 Mais antigos
               </NativeSelectOption>
@@ -58,12 +209,39 @@ export default function BookmarksPage() {
             </NativeSelect>
           </div>
         </section>
-        <div className="flex flex-col gap-4">
-          <h1 className="text-2xl font-semibold">Bookmarks</h1>
-          <p className="text-sm text-muted-foreground">
-            Here you can find all your saved bookmarks.
-          </p>
-        </div>
+
+        <section
+          aria-live="polite"
+          className={cn(
+            'flex flex-col gap-3 pt-3 pb-6',
+            preferences.viewMode === 'cards' && 'px-3',
+          )}
+        >
+          <div
+            className={cn(
+              'flex items-baseline justify-between gap-2',
+              preferences.viewMode === 'compact' && 'px-4',
+            )}
+          >
+            <h1 className="text-xl font-semibold">{headingLabel}</h1>
+            {bookmarks !== undefined && (
+              <span className="text-xs tabular-nums text-muted-foreground">
+                {bookmarks.length} {bookmarks.length === 1 ? 'link' : 'links'}
+              </span>
+            )}
+          </div>
+
+          <BookmarksList
+            bookmarks={bookmarks}
+            categoryById={categoryById}
+            viewMode={preferences.viewMode}
+            faviconMode={preferences.faviconMode}
+            hasActiveFilters={hasActiveFilters}
+            onClearFilters={clearAllFilters}
+            onTagClick={toggleTag}
+            onCategoryClick={handleCategoryClick}
+          />
+        </section>
       </main>
     </div>
   )
