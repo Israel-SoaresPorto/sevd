@@ -241,7 +241,7 @@
 - **Dependências:** T-044, T-013.
 - **Aceite (componente/manual; E2E na T-061):** `/save?url=…&source=bookmarklet` salva e tenta fechar; `/save?text=olha%20https://x.com/a.` extrai a URL; `/save` sem URL válida mostra o aviso; interativo < 500 ms com cache (medir, T-062).
 
-### [ ] T-046 — Dashboard: sidebar, busca e filtros
+### [ X ] T-046 — Dashboard: sidebar, busca e filtros
 - **Escopo:** Sidebar (Todos, Inbox, Favoritos, categorias com contador + "Gerenciar", tags com contador), barra de busca (atalhos `/` e `Ctrl+K`), filtros na URL (`replace` ao digitar, `push` ao alternar), estado ativo exclusivo.
 - **Refs:** RF-11, RF-12.
 - **Dependências:** T-035, T-041.

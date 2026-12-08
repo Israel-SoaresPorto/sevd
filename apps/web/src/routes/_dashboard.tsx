@@ -1,13 +1,14 @@
-import DashboardLayout from '@/shared/components/layout/dashboard-layout'
+import { DashboardSidebar } from '@/shared/components/layout/dashboard/dashboard-sidebar'
+import DashboardLayout from '@/shared/components/layout/dashboard/dashboard-layout'
 import { createFileRoute, Outlet } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_dashboard')({
-  component: RouteComponent
+  component: RouteComponent,
 })
 
 function RouteComponent() {
   return (
-    <DashboardLayout>
+    <DashboardLayout sidebar={<DashboardSidebar />}>
       <Outlet />
     </DashboardLayout>
   )
