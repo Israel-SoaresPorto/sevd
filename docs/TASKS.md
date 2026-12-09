@@ -253,7 +253,7 @@
 - **Dependências:** T-046.
 - **Aceite:** `faviconMode = 'local-only'` não gera nenhuma requisição a `/api/favicon`; imagem quebrada cai no avatar.
 
-### [ ] T-048 — Dashboard: CRUD de links
+### [ X ] T-048 — Dashboard: CRUD de links
 - **Escopo:** componente `Dialog` (pivotado da T-042) para o Modal do Dashboard; ações por item (favoritar, copiar URL com toast, editar abrindo o Modal com URL **somente leitura**, excluir), botão/campo "adicionar link" abrindo o Modal (RF-03), exclusão imediata com toast `Link excluído · '<Título>'` + **[ Desfazer ]** por 5 s, menu por item em telas sem hover, toasts "Link salvo"/"Link atualizado" ao fechar o Modal.
 - **Refs:** RF-03, RF-09, RF-14.
 - **Dependências:** T-044, T-047.

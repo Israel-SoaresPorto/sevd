@@ -12,6 +12,7 @@ export interface BookmarksListProps {
   faviconMode: UserPreferences['faviconMode']
   hasActiveFilters: boolean
   onClearFilters?: () => void
+  onCreateNew?: () => void
   onTagClick?: (tag: string) => void
   onCategoryClick?: (categoryId: string | null) => void
   renderItemActions?: (bookmark: Bookmark) => ReactNode
@@ -24,6 +25,7 @@ export function BookmarksList({
   faviconMode,
   hasActiveFilters,
   onClearFilters,
+  onCreateNew,
   onTagClick,
   onCategoryClick,
   renderItemActions,
@@ -56,6 +58,7 @@ export function BookmarksList({
       <BookmarksEmptyState
         hasActiveFilters={hasActiveFilters}
         onClearFilters={onClearFilters}
+        onCreateNew={onCreateNew}
       />
     )
   }

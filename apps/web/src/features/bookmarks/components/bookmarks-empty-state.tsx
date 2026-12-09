@@ -1,14 +1,16 @@
-import { Bookmark, SearchX } from 'lucide-react'
+import { Bookmark, Plus, SearchX } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button'
 
 export interface BookmarksEmptyStateProps {
   hasActiveFilters: boolean
   onClearFilters?: () => void
+  onCreateNew?: () => void
 }
 
 export function BookmarksEmptyState({
   hasActiveFilters,
   onClearFilters,
+  onCreateNew,
 }: BookmarksEmptyStateProps) {
   if (hasActiveFilters) {
     return (
@@ -53,6 +55,16 @@ export function BookmarksEmptyState({
           desktop ou compartilhando diretamente pelo celular.
         </p>
       </div>
+      {onCreateNew && (
+        <Button
+          type="button"
+          onClick={onCreateNew}
+          className="min-h-11 px-4"
+        >
+          <Plus aria-hidden="true" className="size-4" />
+          <span>Novo Link</span>
+        </Button>
+      )}
     </section>
   )
 }

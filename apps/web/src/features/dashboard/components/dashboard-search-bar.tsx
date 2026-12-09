@@ -15,6 +15,7 @@ export interface DashboardSearchBarProps {
   value: string
   onChange: (query: string) => void
   debounceMs?: number
+  shortcutEnabled?: boolean
   className?: string
 }
 
@@ -22,13 +23,14 @@ export function DashboardSearchBar({
   value,
   onChange,
   debounceMs = SEARCH_DEBOUNCE_MS,
+  shortcutEnabled = true,
   className,
 }: DashboardSearchBarProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [draft, setDraft] = useState(value)
   const lastCommittedRef = useRef(value)
 
-  useSearchShortcut(inputRef)
+  useSearchShortcut(inputRef, shortcutEnabled)
 
   // Sincroniza o input quando a URL muda externamente (Voltar/Avançar, Limpar filtros)
   useEffect(() => {

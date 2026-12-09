@@ -14,11 +14,24 @@ import AppHeader from '@/shared/components/layout/app-header'
 import usePreferences from '@/features/preferences/hooks/use-preferences'
 import { useDashboardFilters } from '@/features/dashboard/hooks/use-dashboard-filters'
 import { DashboardSearchBar } from '@/features/dashboard/components/dashboard-search-bar'
+import { useBookmarkCrud } from '../hooks/use-bookmark-crud'
+import { BookmarkItemActions } from './bookmark-item-actions'
+import { BookmarkModal } from './bookmark-modal'
 import { BookmarksList } from './bookmarks-list'
 import { cn } from '@/lib/utils'
 
 export default function BookmarksPage() {
   const { preferences, updatePreferences } = usePreferences()
+  const {
+    modal,
+    openCreateModal,
+    openEditModal,
+    handleModalOpenChange,
+    handleSaved,
+    handleToggleFavorite,
+    handleCopyUrl,
+    handleDelete,
+  } = useBookmarkCrud()
   const {
     q,
     view,
@@ -79,11 +92,19 @@ export default function BookmarksPage() {
   return (
     <div className="flex w-full flex-col">
       <AppHeader className="flex items-center justify-between gap-4">
-        <DashboardSearchBar value={q} onChange={setSearchQuery} />
+        <DashboardSearchBar
+          value={q}
+          onChange={setSearchQuery}
+          shortcutEnabled={!modal.open}
+        />
         <div>
-          <Button type="button" className="min-h-11">
+          <Button
+            type="button"
+            onClick={openCreateModal}
+            className="min-h-11 min-w-11 sm:px-3"
+          >
             <Plus aria-hidden="true" className="size-4" />
-            <span className="hidden sm:block">Novo Link</span>
+            <span className="sr-only sm:not-sr-only">Novo Link</span>
           </Button>
         </div>
       </AppHeader>
@@ -238,11 +259,28 @@ export default function BookmarksPage() {
             faviconMode={preferences.faviconMode}
             hasActiveFilters={hasActiveFilters}
             onClearFilters={clearAllFilters}
+            onCreateNew={openCreateModal}
             onTagClick={toggleTag}
             onCategoryClick={handleCategoryClick}
+            renderItemActions={(bookmark) => (
+              <BookmarkItemActions
+                bookmark={bookmark}
+                layout={preferences.viewMode === 'cards' ? 'card' : 'row'}
+                onToggleFavorite={handleToggleFavorite}
+                onCopyUrl={handleCopyUrl}
+                onEdit={openEditModal}
+                onDelete={handleDelete}
+              />
+            )}
           />
         </section>
       </main>
+
+      <BookmarkModal
+        state={modal}
+        onOpenChange={handleModalOpenChange}
+        onSaved={handleSaved}
+      />
     </div>
   )
 }
