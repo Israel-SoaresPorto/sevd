@@ -1,0 +1,54 @@
+name: Feature Request
+description: Propor uma nova funcionalidade ou melhoria para o sevd
+title: "[feat] "
+labels: ["feature"]
+body:
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Escopo principal
+      description: Qual pacote ou app será mais impactado?
+      options:
+        - apps/web
+        - apps/api
+        - packages/core
+        - Múltiplos pacotes
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qual problema isso resolve?
+      description: Descreva a dor ou necessidade real no uso diário.
+      placeholder: "Ex.: Hoje preciso clicar no botão toda vez que quero salvar um link manualmente."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Solução proposta
+      description: Como você imagina que essa funcionalidade deve funcionar?
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      description: O que precisa estar pronto para considerar esta issue concluída?
+      value: |
+        - [ ] Comportamento principal implementado
+        - [ ] Casos de borda tratados
+        - [ ] Cobertura de testes unitários/integração adicionada
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist de contexto
+      options:
+        - label: Verifiquei se já existe algo previsto em docs/prd-sevd.md ou docs/TASKS.md
+        - label: Avaliei possível impacto no banco local e no fluxo de backup/exportação

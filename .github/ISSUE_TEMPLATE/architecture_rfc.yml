@@ -1,0 +1,63 @@
+name: Arquitetura / RFC
+description: Discutir decisões técnicas, refatorações grandes ou mudanças de arquitetura
+title: "[arch] "
+labels: ["architecture, decision"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área impactada
+      options:
+        - apps/web
+        - apps/api
+        - packages/core
+        - Monorepo / Arquitetura Geral
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto e motivação
+      description: Qual limitação atual, débito técnico ou evolução motivou esta discussão?
+    validations:
+      required: true
+
+  - type: textarea
+    id: options
+    attributes:
+      label: Opções consideradas e trade-offs
+      description: Liste as alternativas avaliadas com seus prós e contras.
+      value: |
+        ### Opção A
+        - **Prós:**
+        - **Contras:**
+
+        ### Opção B
+        - **Prós:**
+        - **Contras:**
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impacto técnico esperado
+      description: Mencione efeitos em contratos/schemas (packages/core), banco local, rotas da API, segurança (ex. SSRF) ou testes.
+    validations:
+      required: false
+
+  - type: textarea
+    id: open_questions
+    attributes:
+      label: Dúvidas em aberto
+      description: Pontos que ainda precisam ser validados antes de partir para o código.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: follow_up
+    attributes:
+      label: Pós-decisão
+      options:
+        - label: Documentar a decisão final em docs/DECISIONS.md ao concluir esta discussão

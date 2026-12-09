@@ -1,0 +1,65 @@
+name: Bug Report
+description: Reportar um erro ou comportamento inesperado no sevd
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Escopo (Monorepo)
+      description: Em qual parte do repositório o problema ocorre?
+      options:
+        - apps/web
+        - apps/api
+        - packages/core
+        - Infra / Deploy (Wrangler / Build)
+        - Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: O que aconteceu?
+      description: Descreva de forma objetiva o bug encontrado.
+      placeholder: "Ex.: Ao salvar uma URL com redirecionamento 301, o favicon falha com erro 500."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      description: Liste o passo a passo mínimo para reproduzir o problema.
+      value: |
+        1. Abrir...
+        2. Fazer...
+        3. Observar o erro em...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento esperado
+      description: O que deveria ter acontecido?
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Ambiente
+      description: Navegador, sistema operacional ou ambiente (local/produção).
+      placeholder: "Ex.: Chrome / Windows + WSL2 / Local dev"
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, screenshots ou URL de exemplo
+      description: Cole mensagens de erro do console, payload ou prints, se aplicável.
+      render: shell
+    validations:
+      required: false
