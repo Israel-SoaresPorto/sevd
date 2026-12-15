@@ -265,7 +265,7 @@
 - **Dependências:** T-034, T-041.
 - **Aceite (componente/manual; E2E na T-061):** excluir categoria com 3 links → confirmação cita "3 links" → links aparecem na Inbox; renomear para nome já existente mostra erro.
 
-### [ ] T-050 — `/settings`: preferências, persistência e instalação
+### [ X ] T-050 — `/settings`: preferências, persistência e instalação
 - **Escopo:** controles de tema, `viewMode`, `sortBy`, `fetchMetadata`, `faviconMode` (sincronizados com o Dashboard); status do `storage.persist()` ("Armazenamento protegido" / "Pode ser apagado pelo navegador" + orientação); seção "Salvar de qualquer lugar" (botão instalar via `beforeinstallprompt`, instruções Android e iOS adaptadas às capacidades detectadas).
 - **Refs:** RF-19, RF-20, RF-21.
 - **Dependências:** T-040, T-041, T-033.

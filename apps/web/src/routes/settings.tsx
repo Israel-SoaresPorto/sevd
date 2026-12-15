@@ -1,11 +1,18 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import SettingsPage from '@/features/preferences/components/settings-page'
 
-export const Route = createFileRoute('/settings')({ component: SettingsPage })
+export const Route = createFileRoute('/settings')({
+  component: SettingsRoute,
+})
 
-function SettingsPage() {
+function SettingsRoute() {
+  const navigate = useNavigate()
+
   return (
-    <div className="p-8">
-      <h1 className="text-4xl font-bold">Configurações</h1>
-    </div>
+    <SettingsPage
+      onBack={() => {
+        void navigate({ to: '/' })
+      }}
+    />
   )
 }
