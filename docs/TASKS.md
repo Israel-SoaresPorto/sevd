@@ -259,7 +259,7 @@
 - **Dependências:** T-044, T-047.
 - **Aceite (componente/manual; E2E na T-061):** excluir → desfazer em 5 s restaura tudo; após 5 s o link continua excluído; copiar URL mostra toast; editar não permite alterar a URL.
 
-### [ ] T-049 — Rota `/categories`
+### [ X ] T-049 — Rota `/categories`
 - **Escopo:** CRUD com busca local, paleta de 8 cores, 24 ícones, contagem de links, confirmação de exclusão informando quantos links serão afetados, erro inline para nome duplicado.
 - **Refs:** RF-15.
 - **Dependências:** T-034, T-041.

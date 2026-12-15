@@ -1,11 +1,21 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import CategoriesPage from '@/features/categories/components/categories-page'
 
-export const Route = createFileRoute('/_dashboard/categories')({ component: CategoriesPage })
+export const Route = createFileRoute('/_dashboard/categories')({
+  component: CategoriesRoute,
+})
 
-function CategoriesPage() {
+function CategoriesRoute() {
+  const navigate = useNavigate()
+
   return (
-    <div className="p-8">
-      <h1 className="text-4xl font-bold">Categorias</h1>
-    </div>
+    <CategoriesPage
+      onSelectCategory={(cat) => {
+        void navigate({
+          to: '/',
+          search: { cat },
+        })
+      }}
+    />
   )
 }
