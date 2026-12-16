@@ -15,6 +15,8 @@ import {
   CardTitle,
 } from '@/shared/components/ui/card'
 import type { DeviceCapabilities } from '@/lib/pwa-install'
+import { BookmarkletSection } from './bookmarklet-section'
+import type { BookmarkletSectionProps } from './bookmarklet-section'
 
 export interface InstallSectionProps {
   canInstall: boolean
@@ -22,6 +24,7 @@ export interface InstallSectionProps {
   isPrompting: boolean
   capabilities: DeviceCapabilities
   onInstall: () => void
+  bookmarklet?: BookmarkletSectionProps
 }
 
 export function InstallSection({
@@ -30,6 +33,7 @@ export function InstallSection({
   isPrompting,
   capabilities,
   onInstall,
+  bookmarklet,
 }: InstallSectionProps) {
   const { platform } = capabilities
 
@@ -91,6 +95,8 @@ export function InstallSection({
             </div>
           </div>
         )}
+
+        <BookmarkletSection {...bookmarklet} />
       </CardContent>
     </Card>
   )

@@ -271,7 +271,7 @@
 - **Dependências:** T-040, T-041, T-033.
 - **Aceite:** alterar `sortBy` em Settings reflete no Dashboard e vice-versa; botão de instalar só aparece quando o evento existe.
 
-### [ ] T-051 — Bookmarklet
+### [ X ] T-051 — Bookmarklet
 - **Escopo:** gerador em `/settings` com `window.location.origin` (A§6.3), link arrastável, instruções e botão copiar; teste de unidade do gerador (sai `javascript:` válido e URL-encoded).
 - **Refs:** RF-02, RF-20.
 - **Dependências:** T-050, T-045.

@@ -2,12 +2,14 @@ import { act, render, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DEFAULT_PREFERENCES } from '@sevd/core'
+import { generateBookmarkletUrl } from '@/lib/bookmarklet'
 import {
   createPwaInstallStore,
   detectDeviceCapabilities,
 } from '@/lib/pwa-install'
 import type { BeforeInstallPromptEvent } from '@/lib/pwa-install'
 import { preferencesService } from '@/services/preferences.service'
+import { Toaster, createToastManager } from '@/shared/components/ui/toast'
 import usePreferences from '@/features/preferences/hooks/use-preferences'
 import SettingsPage from '@/features/preferences/components/settings-page'
 
@@ -51,7 +53,7 @@ function createInstallPromptEvent(
   return { event, prompt }
 }
 
-describe('Rota /settings — SettingsPage (T-050)', () => {
+describe('SettingsPage', () => {
   beforeEach(() => {
     preferencesService.updatePreferences(DEFAULT_PREFERENCES)
   })
@@ -295,5 +297,49 @@ describe('Rota /settings — SettingsPage (T-050)', () => {
       isStandalone: false,
       supportsShareTarget: false,
     })
+  })
+
+  it('renderiza bookmarklet arrastável com window.location.origin e permite copiar o código', async () => {
+    const user = userEvent.setup()
+    const store = createPwaInstallStore()
+    const toastManager = createToastManager()
+    const copyText = vi.fn().mockResolvedValue(true)
+    const origin = 'https://meu-sevd.workers.dev'
+    const expectedUrl = generateBookmarkletUrl(origin)
+
+    const { getByRole, findByText } = render(
+      <div>
+        <SettingsPage
+          persistenceDeps={{ checkPersisted: async () => true }}
+          installDeps={{
+            store,
+            capabilities: {
+              platform: 'desktop',
+              isStandalone: false,
+              supportsShareTarget: false,
+            },
+          }}
+          bookmarkletDeps={{
+            origin,
+            copyText,
+          }}
+        />
+        <Toaster toastManager={toastManager} />
+      </div>,
+    )
+
+    const dragLink = getByRole('link', {
+      name: /Salvar no SEVD/,
+    })
+    expect(dragLink).toHaveAttribute('href', expectedUrl)
+    expect(dragLink).toHaveAttribute('draggable', 'true')
+
+    await user.click(getByRole('button', { name: 'Copiar código' }))
+
+    expect(copyText).toHaveBeenCalledWith(expectedUrl)
+    expect(await findByText('Código do bookmarklet copiado')).toBeInTheDocument()
+
+    toastManager.close()
+    store.dispose()
   })
 })

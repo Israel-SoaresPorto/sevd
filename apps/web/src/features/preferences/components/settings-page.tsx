@@ -5,6 +5,7 @@ import { usePwaInstall } from '../hooks/use-pwa-install'
 import type { UsePwaInstallDeps } from '../hooks/use-pwa-install'
 import { useStoragePersistence } from '../hooks/use-storage-persistence'
 import type { StoragePersistenceDeps } from '../hooks/use-storage-persistence'
+import type { BookmarkletSectionProps } from './bookmarklet-section'
 import { InstallSection } from './install-section'
 import { PreferencesSection } from './preferences-section'
 import { StorageSection } from './storage-section'
@@ -13,12 +14,14 @@ export interface SettingsPageProps {
   onBack?: () => void
   persistenceDeps?: StoragePersistenceDeps
   installDeps?: UsePwaInstallDeps
+  bookmarkletDeps?: BookmarkletSectionProps
 }
 
 export default function SettingsPage({
   onBack,
   persistenceDeps,
   installDeps,
+  bookmarkletDeps,
 }: SettingsPageProps) {
   const { preferences, updatePreferences } = usePreferences()
   const persistenceStatus = useStoragePersistence(persistenceDeps)
@@ -57,6 +60,7 @@ export default function SettingsPage({
           isPrompting={isPrompting}
           capabilities={capabilities}
           onInstall={() => void promptInstall()}
+          bookmarklet={bookmarkletDeps}
         />
       </main>
     </div>
