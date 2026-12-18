@@ -1,9 +1,10 @@
-import { createBookmarksRepository } from '#/data/local/repositories/bookmarks'
-import { createCategoriesRepository } from '#/data/local/repositories/categories'
-import { createPreferencesRepository } from '#/data/local/repositories/preferences'
+import { createBookmarksRepository } from '@/data/local/repositories/bookmarks'
+import { createCategoriesRepository } from '@/data/local/repositories/categories'
+import { createPreferencesRepository } from '@/data/local/repositories/preferences'
 import { db } from '@/data/local/db'
 import type { SevdDatabase } from '@/data/local/db'
 import type { BackupPayloadV1 } from '@sevd/core'
+import { sanitizePayload, mergeBackup } from '@sevd/core'
 
 export function createBackupService(database: SevdDatabase = db) {
   const bookmarkRepository = createBookmarksRepository(database)
@@ -92,8 +93,7 @@ export function createBackupService(database: SevdDatabase = db) {
         throw new Error('Falha ao analisar JSON de backup')
       }
 
-      const { backupPayloadV1Schema, mergeBackup, sanitizePayload } =
-        await import('@sevd/core')
+      const { backupPayloadV1Schema } = await import('@sevd/core/backup-schema')
 
       const parsedPayload = backupPayloadV1Schema.safeParse(payload)
 
