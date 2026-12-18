@@ -97,13 +97,12 @@ export default function CategoriesPage({
 
       <main className="flex-1 overflow-y-auto @container">
         <section
-          aria-live="polite"
           className="flex flex-col gap-4 px-3 pt-4 pb-6 sm:px-4"
         >
           <div className="flex items-baseline justify-between gap-2">
             <h1 className="text-xl font-semibold">Categorias</h1>
             {!isLoading && (
-              <span className="text-xs tabular-nums text-muted-foreground">
+              <span className="text-xs tabular-nums text-muted-foreground" role="status" aria-live="polite">
                 {filteredCategories.length}{' '}
                 {filteredCategories.length === 1 ? 'categoria' : 'categorias'}
               </span>

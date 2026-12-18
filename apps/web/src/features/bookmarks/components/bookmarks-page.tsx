@@ -232,7 +232,6 @@ export default function BookmarksPage() {
         </section>
 
         <section
-          aria-live="polite"
           className={cn(
             'flex flex-col gap-3 pt-3 pb-6',
             preferences.viewMode === 'cards' && 'px-3',
@@ -246,7 +245,7 @@ export default function BookmarksPage() {
           >
             <h1 className="text-xl font-semibold">{headingLabel}</h1>
             {bookmarks !== undefined && (
-              <span className="text-xs tabular-nums text-muted-foreground">
+              <span className="text-xs tabular-nums text-muted-foreground" role="status" aria-live="polite">
                 {bookmarks.length} {bookmarks.length === 1 ? 'link' : 'links'}
               </span>
             )}

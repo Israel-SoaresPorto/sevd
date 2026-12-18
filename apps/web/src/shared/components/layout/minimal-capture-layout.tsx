@@ -29,7 +29,7 @@ export function MinimalCaptureLayout({
           )}
           <span className="text-lg font-bold tracking-tight">SEVD</span>
         </div>
-        <span className="text-sm text-muted-foreground">Salvar link</span>
+        <h1 className="text-sm text-muted-foreground">Salvar link</h1>
       </header>
 
       <main className="flex flex-1 items-start justify-center overflow-y-auto p-4 sm:items-center">

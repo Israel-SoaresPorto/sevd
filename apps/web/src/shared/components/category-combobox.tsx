@@ -161,7 +161,7 @@ export function CategoryCombobox({
             </>
           ) : (
             <>
-              <Inbox className="size-4 shrink-0 text-muted-foreground" />
+              <Inbox className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               <span className="truncate">{INBOX_OPTION.label}</span>
             </>
           )}
@@ -197,7 +197,7 @@ export function CategoryCombobox({
               )}
             >
               {option.type === 'inbox' && (
-                <Inbox className="size-4 shrink-0 text-muted-foreground" />
+                <Inbox className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               )}
               {option.type === 'category' && (
                 <IconCategory

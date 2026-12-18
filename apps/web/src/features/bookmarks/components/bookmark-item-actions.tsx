@@ -44,7 +44,7 @@ export function BookmarkItemActions({
           type="button"
           variant="ghost"
           size="icon-sm"
-          aria-label="Copiar URL"
+          aria-label={`Copiar URL do link ${bookmark.title}`}
           title="Copiar URL"
           onClick={() => onCopyUrl(bookmark)}
         >
@@ -55,7 +55,7 @@ export function BookmarkItemActions({
           type="button"
           variant="ghost"
           size="icon-sm"
-          aria-label="Editar link"
+          aria-label={`Editar link ${bookmark.title}`}
           title="Editar link"
           onClick={() => onEdit(bookmark)}
         >
@@ -66,7 +66,7 @@ export function BookmarkItemActions({
           type="button"
           variant="ghost"
           size="icon-sm"
-          aria-label="Excluir link"
+          aria-label={`Excluir link ${bookmark.title}`}
           title="Excluir link"
           onClick={() => onDelete(bookmark)}
           className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"

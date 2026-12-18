@@ -19,12 +19,13 @@ export default function AppHeader({ children, className }: AppHeaderProps) {
       )}
     >
       <Button
+        aria-label="Abrir menu lateral"
         variant="ghost"
         size="icon"
-        className="md:hidden"
+        className="md:hidden size-11"
         onClick={toggleSidebar}
       >
-        <Menu className="size-4" />
+        <Menu className="size-4" aria-hidden="true" />
       </Button>
       {children}
     </header>

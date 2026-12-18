@@ -78,5 +78,10 @@ export default function IconCategory({
   color,
 }: IconCategoryProps) {
   const IconComponent = iconMap[type] || FolderIcon
-  return <IconComponent className={cn('size-4', colorMap[color], className)} />
+  return (
+    <IconComponent
+      className={cn('size-4', colorMap[color], className)}
+      aria-hidden="true"
+    />
+  )
 }
