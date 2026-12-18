@@ -9,7 +9,7 @@ import {
 } from '@/lib/pwa-install'
 import type { BeforeInstallPromptEvent } from '@/lib/pwa-install'
 import { preferencesService } from '@/services/preferences.service'
-import { Toaster, createToastManager } from '@/shared/components/ui/toast'
+import { Toaster, toast } from '@/shared/components/ui/toast'
 import usePreferences from '@/features/preferences/hooks/use-preferences'
 import SettingsPage from '@/features/preferences/components/settings-page'
 
@@ -302,7 +302,6 @@ describe('SettingsPage', () => {
   it('renderiza bookmarklet arrastável com window.location.origin e permite copiar o código', async () => {
     const user = userEvent.setup()
     const store = createPwaInstallStore()
-    const toastManager = createToastManager()
     const copyText = vi.fn().mockResolvedValue(true)
     const origin = 'https://meu-sevd.workers.dev'
     const expectedUrl = generateBookmarkletUrl(origin)
@@ -324,7 +323,7 @@ describe('SettingsPage', () => {
             copyText,
           }}
         />
-        <Toaster toastManager={toastManager} />
+        <Toaster />
       </div>,
     )
 
@@ -339,7 +338,7 @@ describe('SettingsPage', () => {
     expect(copyText).toHaveBeenCalledWith(expectedUrl)
     expect(await findByText('Código do bookmarklet copiado')).toBeInTheDocument()
 
-    toastManager.close()
+    toast.close()
     store.dispose()
   })
 })

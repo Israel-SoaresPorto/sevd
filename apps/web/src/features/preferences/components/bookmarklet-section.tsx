@@ -10,7 +10,10 @@ export interface BookmarkletSectionProps {
   copyText?: (text: string) => Promise<boolean>
 }
 
-export function BookmarkletSection({ origin }: BookmarkletSectionProps) {
+export function BookmarkletSection({
+  origin,
+  copyText,
+}: BookmarkletSectionProps) {
   const [copied, setCopied] = useState(false)
 
   const resolvedOrigin =
@@ -40,7 +43,9 @@ export function BookmarkletSection({ origin }: BookmarkletSectionProps) {
 
   const handleCopy = async () => {
     if (!bookmarkletUrl) return
-    const success = await copyTextToClipboard(bookmarkletUrl)
+    const success = copyText
+      ? await copyText(bookmarkletUrl)
+      : await copyTextToClipboard(bookmarkletUrl)
     if (success) {
       setCopied(true)
       toast.add({
