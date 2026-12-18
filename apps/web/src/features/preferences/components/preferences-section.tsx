@@ -17,12 +17,13 @@ import {
   CardHeader,
   CardTitle,
 } from '@/shared/components/ui/card'
-import { Field, FieldDescription, FieldLabel } from '@/shared/components/ui/field'
+import { Field, FieldLabel } from '@/shared/components/ui/field'
 import {
   NativeSelect,
   NativeSelectOption,
 } from '@/shared/components/ui/native-select'
 import { Separator } from '@/shared/components/ui/separator'
+import { GroupKeyDown, GroupKeyDownItem } from '@/shared/components/group-keydown'
 
 export interface PreferencesSectionProps {
   preferences: UserPreferences
@@ -56,7 +57,7 @@ const FAVICON_MODE_OPTIONS: ReadonlyArray<{
 }> = [
   {
     value: 'proxy',
-    label: 'Via proxy (/api/favicon)',
+    label: 'Via proxy',
     description: 'Busca ícones pela própria origem sem expor seu IP a terceiros.',
     Icon: Globe,
   },
@@ -90,22 +91,19 @@ export function PreferencesSection({
         <CardContent className="gap-5">
           <Field>
             <FieldLabel>Tema</FieldLabel>
-            <div
-              role="radiogroup"
+            <GroupKeyDown
               aria-label="Tema da interface"
               className="grid grid-cols-3 gap-2"
             >
               {THEME_OPTIONS.map(({ value, label, Icon }) => {
                 const isSelected = preferences.theme === value
                 return (
-                  <button
+                  <GroupKeyDownItem
                     key={value}
-                    type="button"
-                    role="radio"
                     aria-checked={isSelected}
                     onClick={() => onUpdate({ theme: value })}
                     className={cn(
-                      'flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                      'flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none hover:bg-primary/20',
                       isSelected
                         ? 'border-primary bg-primary/10 text-foreground'
                         : 'border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground',
@@ -113,17 +111,17 @@ export function PreferencesSection({
                   >
                     <Icon aria-hidden="true" className="size-4 shrink-0" />
                     <span>{label}</span>
-                  </button>
+                  </GroupKeyDownItem>
                 )
               })}
-            </div>
+            </GroupKeyDown>
           </Field>
 
           <Separator />
 
           <Field>
             <FieldLabel>Modo de exibição</FieldLabel>
-            <div
+            <GroupKeyDown
               role="radiogroup"
               aria-label="Modo de exibição"
               className="grid grid-cols-2 gap-2"
@@ -131,14 +129,12 @@ export function PreferencesSection({
               {VIEW_MODE_OPTIONS.map(({ value, label, Icon }) => {
                 const isSelected = preferences.viewMode === value
                 return (
-                  <button
+                  <GroupKeyDownItem
                     key={value}
-                    type="button"
-                    role="radio"
                     aria-checked={isSelected}
                     onClick={() => onUpdate({ viewMode: value })}
                     className={cn(
-                      'flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                      'flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none hover:bg-primary/20',
                       isSelected
                         ? 'border-primary bg-primary/10 text-foreground'
                         : 'border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground',
@@ -146,10 +142,10 @@ export function PreferencesSection({
                   >
                     <Icon aria-hidden="true" className="size-4 shrink-0" />
                     <span>{label}</span>
-                  </button>
+                  </GroupKeyDownItem>
                 )
               })}
-            </div>
+            </GroupKeyDown>
           </Field>
 
           <Separator />
@@ -200,7 +196,7 @@ export function PreferencesSection({
                 Buscar metadados automaticamente
               </p>
               <p id={metadataDescId} className="text-sm text-muted-foreground">
-                Consulta <code>/api/metadata</code> ao colar ou compartilhar uma
+                Consulta api de metadados ao colar ou compartilhar uma
                 URL para sugerir título e favicon.
               </p>
             </div>
@@ -239,11 +235,7 @@ export function PreferencesSection({
 
           <Field>
             <FieldLabel>Exibição de favicons</FieldLabel>
-            <FieldDescription>
-              O navegador nunca faz requisições diretas a domínios de terceiros.
-            </FieldDescription>
-            <div
-              role="radiogroup"
+            <GroupKeyDown
               aria-label="Exibição de favicons"
               className="grid grid-cols-1 gap-2 sm:grid-cols-2"
             >
@@ -251,16 +243,14 @@ export function PreferencesSection({
                 ({ value, label, description, Icon }) => {
                   const isSelected = preferences.faviconMode === value
                   return (
-                    <button
+                    <GroupKeyDownItem
                       key={value}
-                      type="button"
-                      role="radio"
                       aria-checked={isSelected}
                       onClick={() => onUpdate({ faviconMode: value })}
                       className={cn(
-                        'flex min-h-11 flex-col items-start gap-1 rounded-lg border p-3 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                        'flex min-w-0 min-h-fit whitespace-normal flex-col items-start gap-1 rounded-lg border p-3 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
                         isSelected
-                          ? 'border-primary bg-primary/10 text-foreground'
+                          ? 'border-primary bg-primary/10 text-foreground hover:bg-primary/20'
                           : 'border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground',
                       )}
                     >
@@ -271,11 +261,11 @@ export function PreferencesSection({
                       <span className="text-xs text-muted-foreground">
                         {description}
                       </span>
-                    </button>
+                    </GroupKeyDownItem>
                   )
                 },
               )}
-            </div>
+            </GroupKeyDown>
           </Field>
         </CardContent>
       </Card>

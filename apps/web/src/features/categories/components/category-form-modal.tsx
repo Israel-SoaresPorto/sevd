@@ -24,6 +24,10 @@ import Count from '@/shared/components/count'
 import IconCategory from '@/shared/components/icon-category'
 import type { CategoryFormInput } from '../hooks/use-categories'
 import type { UseModalState } from '@/shared/hooks/use-modal'
+import {
+  GroupKeyDown,
+  GroupKeyDownItem,
+} from '@/shared/components/group-keydown'
 
 const COLOR_LABELS: Record<ColorToken, string> = {
   blue: 'Azul',
@@ -48,14 +52,25 @@ export const CATEGORY_COLOR_BG_CLASSES: Record<ColorToken, string> = {
 }
 
 export const CATEGORY_COLOR_BORDER_CLASSES: Record<ColorToken, string> = {
-  blue: 'border-token-blue-border ring-2 ring-token-blue-border/50',
-  indigo: 'border-token-indigo-border ring-2 ring-token-indigo-border/50',
-  emerald: 'border-token-emerald-border ring-2 ring-token-emerald-border/50',
-  rose: 'border-token-rose-border ring-2 ring-token-rose-border/50',
-  amber: 'border-token-amber-border ring-2 ring-token-amber-border/50',
-  cyan: 'border-token-cyan-border ring-2 ring-token-cyan-border/50',
-  violet: 'border-token-violet-border ring-2 ring-token-violet-border/50',
-  zinc: 'border-token-zinc-border ring-2 ring-token-zinc-border/50',
+  blue: 'border-token-blue-fg ring-2 ring-token-blue-fg/50',
+  indigo: 'border-token-indigo-fg ring-2 ring-token-indigo-fg/50',
+  emerald: 'border-token-emerald-fg ring-2 ring-token-emerald-fg/50',
+  rose: 'border-token-rose-fg ring-2 ring-token-rose-fg/50',
+  amber: 'border-token-amber-fg ring-2 ring-token-amber-fg/50',
+  cyan: 'border-token-cyan-fg ring-2 ring-token-cyan-fg/50',
+  violet: 'border-token-violet-fg ring-2 ring-token-violet-fg/50',
+  zinc: 'border-token-zinc-fg ring-2 ring-token-zinc-fg/50',
+}
+
+export const CATEGORY_COLOR_CLASSES_HOVER: Record<ColorToken, string> = {
+  blue: 'hover:bg-token-blue-bg/70',
+  indigo: 'hover:bg-token-indigo-bg/70',
+  emerald: 'hover:bg-token-emerald-bg/70',
+  rose: 'hover:bg-token-rose-bg/70',
+  amber: 'hover:bg-token-amber-bg/70',
+  cyan: 'hover:bg-token-cyan-bg/70',
+  violet: 'hover:bg-token-violet-bg/70',
+  zinc: 'hover:bg-token-zinc-bg/70',
 }
 
 export interface CategoryFormModalProps {
@@ -253,25 +268,24 @@ function CategoryFormContent({
 
         <Field>
           <FieldLabel>Cor</FieldLabel>
-          <div
-            role="radiogroup"
+          <GroupKeyDown
             aria-label="Cor da categoria"
             className="grid grid-cols-4 gap-2 sm:grid-cols-8"
           >
             {COLOR_TOKENS.map((token) => {
               const isSelected = color === token
               return (
-                <button
+                <GroupKeyDownItem
                   key={token}
-                  type="button"
-                  role="radio"
+                  tabIndex={isSelected ? 0 : -1}
                   aria-checked={isSelected}
                   aria-label={COLOR_LABELS[token]}
                   title={COLOR_LABELS[token]}
                   disabled={isSubmitting}
                   onClick={() => handleColorSelect(token)}
                   className={cn(
-                    'flex min-h-11 min-w-11 items-center justify-center rounded-lg border transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                    'flex min-h-11 min-w-11 items-center justify-center transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                    CATEGORY_COLOR_CLASSES_HOVER[token],
                     CATEGORY_COLOR_BG_CLASSES[token],
                     isSelected
                       ? CATEGORY_COLOR_BORDER_CLASSES[token]
@@ -286,33 +300,33 @@ function CategoryFormContent({
                       className="size-2.5 rounded-full bg-current"
                     />
                   )}
-                </button>
+                </GroupKeyDownItem>
               )
             })}
-          </div>
+          </GroupKeyDown>
         </Field>
 
         <Field>
           <FieldLabel>Ícone</FieldLabel>
-          <div
-            role="radiogroup"
+          <GroupKeyDown
             aria-label="Ícone da categoria"
             className="grid grid-cols-6 gap-1.5"
           >
             {CATEGORY_ICONS.map((iconName) => {
               const isSelected = icon === iconName
               return (
-                <button
+                <GroupKeyDownItem
                   key={iconName}
-                  type="button"
-                  role="radio"
+                  tabIndex={isSelected ? 0 : -1}
                   aria-checked={isSelected}
                   aria-label={iconName}
                   title={iconName}
                   disabled={isSubmitting}
                   onClick={() => setIcon(iconName)}
                   className={cn(
-                    'flex min-h-11 min-w-11 items-center justify-center rounded-lg border transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                    'flex min-h-11 min-w-11 items-center justify-center transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                    CATEGORY_COLOR_CLASSES_HOVER[color],
+                    CATEGORY_COLOR_BG_CLASSES[color],
                     isSelected
                       ? cn(
                           CATEGORY_COLOR_BORDER_CLASSES[color],
@@ -326,10 +340,10 @@ function CategoryFormContent({
                     color={color}
                     className="size-4"
                   />
-                </button>
+                </GroupKeyDownItem>
               )
             })}
-          </div>
+          </GroupKeyDown>
         </Field>
       </div>
 
