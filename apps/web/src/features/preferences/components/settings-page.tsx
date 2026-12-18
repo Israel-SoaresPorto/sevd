@@ -5,6 +5,8 @@ import { usePwaInstall } from '../hooks/use-pwa-install'
 import type { UsePwaInstallDeps } from '../hooks/use-pwa-install'
 import { useStoragePersistence } from '../hooks/use-storage-persistence'
 import type { StoragePersistenceDeps } from '../hooks/use-storage-persistence'
+import { BackupSection } from './backup-section'
+import type { BackupSectionDeps } from './backup-section'
 import type { BookmarkletSectionProps } from './bookmarklet-section'
 import { InstallSection } from './install-section'
 import { PreferencesSection } from './preferences-section'
@@ -15,6 +17,7 @@ export interface SettingsPageProps {
   persistenceDeps?: StoragePersistenceDeps
   installDeps?: UsePwaInstallDeps
   bookmarkletDeps?: BookmarkletSectionProps
+  backupDeps?: Partial<BackupSectionDeps>
 }
 
 export default function SettingsPage({
@@ -22,6 +25,7 @@ export default function SettingsPage({
   persistenceDeps,
   installDeps,
   bookmarkletDeps,
+  backupDeps,
 }: SettingsPageProps) {
   const { preferences, updatePreferences } = usePreferences()
   const persistenceStatus = useStoragePersistence(persistenceDeps)
@@ -53,6 +57,14 @@ export default function SettingsPage({
         />
 
         <StorageSection status={persistenceStatus} />
+
+        <BackupSection
+          lastBackupAt={preferences.lastBackupAt}
+          onLastBackupAtChange={(lastBackupAt) =>
+            updatePreferences({ lastBackupAt })
+          }
+          deps={backupDeps}
+        />
 
         <InstallSection
           canInstall={canInstall}

@@ -277,7 +277,7 @@
 - **Dependências:** T-050, T-045.
 - **Aceite:** em página real, clicar no bookmarklet abre popup 440×580 em `/save?...&source=bookmarklet` com `url`, `title`, `text` (≤ 280) e `icon` preenchidos.
 
-### [ ] T-052 — `/settings`: backup (exportar/importar)
+### [ X ] T-052 — `/settings`: backup (exportar/importar)
 - **Escopo:** botões exportar `.json`/`.md`, importar com seletor de arquivo, `zod` carregado sob demanda (D-09), banner `X criados · Y atualizados · Z ignorados` + 2ª linha condicional de ajustes de sanitização, erros estruturais claros, exibição de `lastBackupAt`.
 - **Refs:** RF-17, RF-18.
 - **Dependências:** T-036, T-050.

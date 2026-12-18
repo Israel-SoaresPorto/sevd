@@ -98,7 +98,15 @@ export function createBackupService(database: SevdDatabase = db) {
       const parsedPayload = backupPayloadV1Schema.safeParse(payload)
 
       if (!parsedPayload.success) {
-        throw new Error('JSON de backup inválido')
+        const firstIssue = parsedPayload.error.issues[0]
+        const pathLabel =
+          firstIssue && firstIssue.path.length > 0
+            ? ` (${firstIssue.path.join('.')})`
+            : ''
+        const detail = firstIssue?.message
+          ? `: ${firstIssue.message}${pathLabel}`
+          : ''
+        throw new Error(`JSON de backup inválido${detail}`)
       }
 
       const { payload: sanitizedPayload, report } = sanitizePayload(
@@ -135,3 +143,5 @@ export function createBackupService(database: SevdDatabase = db) {
     },
   }
 }
+
+export const backupService = createBackupService(db)

@@ -11,4 +11,3 @@ export * from './url-normalizer';
 export * from './share-extractor';
 export * from './color-hash';
 export * from './text-search';
-export * from './backup-sanitizer';
