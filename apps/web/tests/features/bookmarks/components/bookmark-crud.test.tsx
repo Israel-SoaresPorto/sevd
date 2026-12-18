@@ -133,7 +133,7 @@ function TestCrudShell({
   )
 }
 
-describe('Dashboard CRUD de links (T-048)', () => {
+describe('Dashboard CRUD de links', () => {
   let ctx: ReturnType<typeof createTestHarnessDeps>
 
   beforeEach(() => {
@@ -216,7 +216,7 @@ describe('Dashboard CRUD de links (T-048)', () => {
     )
 
     const editButton = await waitFor(() =>
-      getByRole('button', { name: 'Editar link' }),
+      getByRole('button', { name: /Editar link/ }),
     )
     await user.click(editButton)
 
@@ -327,7 +327,7 @@ describe('Dashboard CRUD de links (T-048)', () => {
     )
 
     const copyButton = await waitFor(() =>
-      getByRole('button', { name: 'Copiar URL' }),
+      getByRole('button', { name: /Copiar URL/ }),
     )
     await user.click(copyButton)
 
@@ -413,7 +413,7 @@ describe('Dashboard CRUD de links (T-048)', () => {
     )
 
     const deleteButton = await waitFor(() =>
-      getByRole('button', { name: 'Excluir link' }),
+      getByRole('button', { name: /Excluir link/ }),
     )
     await user.click(deleteButton)
 
@@ -477,7 +477,7 @@ describe('Dashboard CRUD de links (T-048)', () => {
     )
 
     const deleteButton = await waitFor(() =>
-      getByRole('button', { name: 'Excluir link' }),
+      getByRole('button', { name: /Excluir link/ }),
     )
 
     await user.click(deleteButton)
