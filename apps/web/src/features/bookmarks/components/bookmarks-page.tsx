@@ -124,7 +124,7 @@ export default function BookmarksPage() {
                   type="button"
                   aria-label="Remover filtro de busca"
                   onClick={() => setSearchQuery('')}
-                  className="inline-flex items-center rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  className="min-h-8 inline-flex items-center rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                   <X aria-hidden="true" className="size-3" />
                 </button>

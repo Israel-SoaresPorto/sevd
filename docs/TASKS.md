@@ -283,7 +283,7 @@
 - **Dependências:** T-036, T-050.
 - **Aceite (componente/manual; E2E na T-061):** exportar → reimportar mostra banner; arquivo inválido não altera dados; chunk `settings` não inclui `zod` até iniciar a importação.
 
-### [ ] T-053 — Atalhos e acessibilidade transversal
+### [ X ] T-053 — Atalhos e acessibilidade transversal
 - **Escopo:** `/` e `Ctrl+K` (busca), `Ctrl+Enter` (salvar), `Esc` (dropdown/modal), foco visível, `aria-*` nos componentes, contraste AA nos dois temas, `prefers-reduced-motion`.
 - **Refs:** RNF-6, RNF-7.
 - **Dependências:** T-044, T-046, T-048.

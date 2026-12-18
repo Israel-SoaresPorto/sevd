@@ -58,6 +58,7 @@ export function BookmarkCompactRow({
               className="min-w-0 truncate rounded-xs text-sm font-medium text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
               {bookmark.title}
+              <span className="sr-only">(abre em nova aba)</span>
             </a>
             <Badge
               variant="outline"

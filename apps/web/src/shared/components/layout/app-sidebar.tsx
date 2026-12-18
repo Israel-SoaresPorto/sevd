@@ -145,7 +145,7 @@ export default function AppSidebar({
                 >
                   <Star
                     aria-hidden="true"
-                    className="size-4 text-yellow-400 fill-current"
+                    className="size-4 text-amber-500 dark:text-amber-400 fill-current"
                   />
                   <span>Favoritos</span>{' '}
                   <span className="ml-auto text-xs tabular-nums text-muted-foreground">

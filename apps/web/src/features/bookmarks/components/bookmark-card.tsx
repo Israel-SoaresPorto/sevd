@@ -70,8 +70,8 @@ export function BookmarkCard({
                 rel="noopener noreferrer"
                 className="line-clamp-2 rounded-xs font-semibold text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
-                <span className="sr-only">Abrir link {bookmark.title} em nova aba</span>
                 <span>{bookmark.title}</span>
+                <span className="sr-only">(abre em nova aba)</span>
                 <ExternalLink
                   aria-hidden="true"
                   className="ml-1 inline-block size-3 align-baseline text-muted-foreground opacity-70"
