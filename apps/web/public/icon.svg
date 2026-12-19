@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="256" y1="0" x2="256" y2="512">
+      <stop offset="0%" stop-color="#3B49DF" />
+      <stop offset="100%" stop-color="#2F3AB2" />
+    </linearGradient>
+    <linearGradient id="fold-left" gradientUnits="userSpaceOnUse" x1="160" y1="131" x2="196" y2="131">
+      <stop offset="0%" stop-color="#1E2563" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#1E2563" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="fold-right" gradientUnits="userSpaceOnUse" x1="352" y1="381" x2="316" y2="381">
+      <stop offset="0%" stop-color="#1E2563" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#1E2563" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="fold-up" gradientUnits="userSpaceOnUse" x1="131" y1="227" x2="131" y2="191">
+      <stop offset="0%" stop-color="#1E2563" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#1E2563" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="fold-down" gradientUnits="userSpaceOnUse" x1="381" y1="285" x2="381" y2="321">
+      <stop offset="0%" stop-color="#1E2563" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#1E2563" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)" />
+
+  <g>
+    <!-- Upper-left vertical ribbon -->
+    <polygon points="102,160 160,102 160,227 102,227" fill="#FFFFFF" />
+    <polygon points="102,191 160,191 160,227 102,227" fill="url(#fold-up)" />
+
+    <!-- Lower-right vertical ribbon -->
+    <polygon points="352,285 410,285 410,352 352,410" fill="#FFFFFF" />
+    <polygon points="352,285 410,285 410,321 352,321" fill="url(#fold-down)" />
+
+    <!-- Top horizontal ribbon -->
+    <polygon points="160,102 410,102 352,160 160,160" fill="#FFFFFF" />
+    <rect x="160" y="102" width="36" height="58" fill="url(#fold-left)" />
+
+    <!-- Bottom horizontal ribbon -->
+    <polygon points="160,352 352,352 352,410 102,410" fill="#FFFFFF" />
+    <rect x="316" y="352" width="36" height="58" fill="url(#fold-right)" />
+
+    <!-- Middle diagonal-cut ribbon (front layer) -->
+    <polygon points="102,227 352,227 410,285 160,285" fill="#FFFFFF" />
+  </g>
+</svg>
