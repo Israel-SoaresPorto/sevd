@@ -309,13 +309,13 @@
 - **Dependências:** T-045, T-048, T-052.
 - **Aceite:** `pnpm --filter @sevd/web e2e` verde em Chromium.
 
-### [ ] T-062 — Auditoria de performance, privacidade e segurança
+### [ X ] T-062 — Auditoria de performance, privacidade e segurança
 - **Escopo:** medir abertura de `/save` (< 500 ms instalado, < 3 s em 4G na primeira visita); confirmar **zero** requisições a terceiros; revisar headers e limites da API; confirmar que `/save` não carrega Sidebar/Zod.
 - **Refs:** RNF-1, RNF-3, RNF-5.
 - **Dependências:** T-060.
 - **Aceite:** relatório curto em `docs/DECISIONS.md` com números medidos e ajustes feitos.
 
-### [ ] T-063 — Deploy no Cloudflare Workers (CI/CD)
+### [ X ] T-063 — Deploy no Cloudflare Workers (CI/CD)
 - **Escopo:** criar `.github/workflows/deploy.yml` como em A§7.1 (push em `main`: checkout, `pnpm/action-setup`, Node, `pnpm install --frozen-lockfile`, `typecheck` + `lint` + `test`, `pnpm --filter @sevd/web build`, `cloudflare/wrangler-action@v3`); script raiz `deploy` (`wrangler deploy`); `README` com passo a passo (secrets, domínio, primeiro deploy). O `wrangler.jsonc` já existe (T-025): só ajustar se necessário. Alinhar a versão do Node do CI (22) com `.nvmrc` e `engines` da raiz.
 - **Fora do escopo:** rodar E2E no pipeline de deploy; banco de dados, autenticação e rotas de sync (v1.1).
 - **Refs:** R-05, A§7.1.
