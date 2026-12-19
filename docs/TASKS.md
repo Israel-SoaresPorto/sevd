@@ -289,7 +289,7 @@
 - **Dependências:** T-044, T-046, T-048.
 - **Aceite:** fluxo completo (capturar, buscar, excluir, desfazer) só com teclado; Lighthouse/axe sem violações críticas.
 
-### [ ] T-054 — Estados de erro e vazio
+### [ X ] T-054 — Estados de erro e vazio
 - **Escopo:** error boundary por rota, estado de falha do Dexie (ex.: modo privado/quota), mensagens pt-BR consistentes.
 - **Dependências:** T-047, T-049, T-050.
 - **Aceite:** simular falha de abertura do IndexedDB mostra mensagem útil (não tela branca).

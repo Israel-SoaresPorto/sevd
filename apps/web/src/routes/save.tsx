@@ -2,10 +2,12 @@ import { useCallback } from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { ExternalCaptureView } from '@/features/capture/components/external-capture-view'
 import { MinimalCaptureLayout } from '@/shared/components/layout/minimal-capture-layout'
+import { RouteErrorFallback } from '@/shared/components/route-error-fallback'
 import { validateSaveSearchParams } from './-search-params'
 
 export const Route = createFileRoute('/save')({
   component: SaveCapturePage,
+  errorComponent: RouteErrorFallback,
   validateSearch: validateSaveSearchParams,
 })
 

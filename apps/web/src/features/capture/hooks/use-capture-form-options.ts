@@ -28,19 +28,26 @@ export function useCaptureFormOptions({
   const [categories, setCategories] = useState<Category[]>([])
   const [tagSuggestions, setTagSuggestions] = useState<string[]>([])
   const [categoryError, setCategoryError] = useState<string | null>(null)
+  const [loadError, setLoadError] = useState<unknown>(null)
 
   useEffect(() => {
     let cancelled = false
 
     async function loadOptions() {
-      const [activeCategories, activeTags] = await Promise.all([
-        category.listActiveCategories(),
-        bookmark.listActiveTags(),
-      ])
+      try {
+        const [activeCategories, activeTags] = await Promise.all([
+          category.listActiveCategories(),
+          bookmark.listActiveTags(),
+        ])
 
-      if (cancelled) return
-      setCategories(activeCategories)
-      setTagSuggestions(activeTags.map((item) => item.tag))
+        if (cancelled) return
+        setLoadError(null)
+        setCategories(activeCategories)
+        setTagSuggestions(activeTags.map((item) => item.tag))
+      } catch (error) {
+        if (cancelled) return
+        setLoadError(error)
+      }
     }
 
     void loadOptions()
@@ -48,6 +55,10 @@ export function useCaptureFormOptions({
       cancelled = true
     }
   }, [category, bookmark])
+
+  if (loadError) {
+    throw loadError
+  }
 
   const createCategory = useCallback(
     async (name: string): Promise<Category | null> => {

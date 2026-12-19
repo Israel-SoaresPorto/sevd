@@ -8,9 +8,13 @@ import '../styles.css'
 import useThemeSync from '@/shared/hooks/use-theme'
 import { Toaster } from '@/shared/components/ui/toast'
 import { pwaInstallStore } from '@/lib/pwa-install'
+import { RouteErrorFallback } from '@/shared/components/route-error-fallback'
+import { NotFoundFallback } from '@/shared/components/not-found-fallback'
 
 export const Route = createRootRoute({
   component: RootComponent,
+  errorComponent: RouteErrorFallback,
+  notFoundComponent: NotFoundFallback,
 })
 
 function RootComponent() {
