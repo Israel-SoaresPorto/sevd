@@ -304,7 +304,7 @@
 - **Dependências:** T-045, T-047.
 - **Aceite:** Lighthouse PWA instalável; offline, o app abre e `/save?url=…` funciona; `/api/*` offline **não** retorna HTML; nova versão não recarrega durante captura em andamento.
 
-### [ ] T-061 — Testes E2E (Playwright)
+### [ X ] T-061 — Testes E2E (Playwright)
 - **Escopo:** os 4 fluxos de A§10-4: captura externa + "Já salvo", captura interna com metadata assíncrono e `isTitleDirty` (mock de `/api/metadata`), excluir + desfazer, exportar `.json` + reimportar.
 - **Dependências:** T-045, T-048, T-052.
 - **Aceite:** `pnpm --filter @sevd/web e2e` verde em Chromium.

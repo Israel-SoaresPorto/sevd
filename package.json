@@ -10,6 +10,8 @@
     "dev:web": "pnpm --filter @sevd/web dev",
     "build": "pnpm -r run build",
     "test": "pnpm -r run test",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
     "typecheck": "pnpm -r run typecheck",
     "lint": "pnpm --parallel run lint"
   },
@@ -21,6 +23,8 @@
     "node": ">=22"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.5",
     "typescript": "^5.8.2",
     "typescript-eslint": "^8.72.1",
     "vitest": "^5.1.0",
