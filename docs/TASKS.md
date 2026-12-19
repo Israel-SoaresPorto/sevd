@@ -206,90 +206,90 @@
 
 > Regra da fase: `ui/` é puro; `features/` orquestra; nenhum componente toca em Dexie.
 
-### [ ] T-040 — Tema sem flash e preferências na UI
+### [ X ] T-040 — Tema sem flash e preferências na UI
 - **Escopo:** **editar** o `index.html` da T-030, inserindo o script inline anti-FOUC no `<head>` (A§8.1); hook `usePreferences` (reativo, em `features/`); aplicação do tema (`system|light|dark`) também reagindo a mudança do SO.
 - **Refs:** RF-21, RNF-8.
 - **Dependências:** T-032, T-030.
 - **Aceite:** recarregar com tema escuro não pisca branco; trocar tema atualiza classe `dark` sem reload.
 
-### [ ] T-041 — Layouts e navegação base
+### [ X ] T-041 — Layouts e navegação base
 - **Escopo:** `DashboardLayout` (Sidebar desktop, Drawer mobile), `MinimalCaptureLayout`, Toaster; **evoluir** o `router.tsx` da T-030 (sem recriá-lo) ligando as rotas aos layouts; search params tipados de `/` (`q`, `view`, `cat`, `tags`) e `/save` (`url`, `title`, `text`, `icon`, `source`) com a regra "`view` vence `cat`".
 - **Dependências:** T-030, T-040.
 - **Aceite:** `/save` **não** importa Sidebar/listagem (verificar no bundle do chunk `capture`); URL `/?view=inbox&cat=abc` normaliza para `/?view=inbox`.
 
-### [ ] T-042 — Componentes de UI de captura
-- **Escopo:** em `ui/components/`: `CategoryCombobox` (Inbox fixo no topo, filtro por trecho sem acento/caixa, `+ Criar "<texto>"`), `TagChips` (Enter/`,`, sugestões, contador `n/5`), `FaviconAvatar` (inicial do domínio + cor determinística, `onError` fallback), `Dialog`, `Toast`.
+### [ X ] T-042 — Componentes de UI de captura
+- **Escopo:** em `ui/components/` (ou `shared/components/`): `CategoryCombobox` (Inbox fixo no topo, filtro por trecho sem acento/caixa, `+ Criar "<texto>"`), `TagChips` (Enter/`,`, sugestões), `Count` (contador `n/max`), `FaviconAvatar` (inicial do domínio + cor determinística, `onError` fallback), `Toast`. *(Adição do componente `Dialog` pivotada para a T-048.)*
 - **Fora do escopo:** chamadas a serviços (recebem dados e callbacks por props).
 - **Refs:** RF-06, RF-07, RNF-4, RNF-7.
 - **Dependências:** T-041.
 - **Aceite:** teclado completo (`Esc` fecha dropdown); alvos ≥ 44 px; tag > 20 chars truncada/rejeitada; 6ª tag bloqueada mostrando "5/5".
 
-### [ ] T-043 — Cliente de metadata
+### [ X ] T-043 — Cliente de metadata
 - **Escopo:** `data/remote/metadata.client.ts` com `fetch('/api/metadata?url=…')`, `AbortController`, timeout curto, retorno `null` em qualquer falha/offline; respeita `fetchMetadata` (decisão no serviço/feature, não aqui).
 - **Dependências:** T-025, T-032.
 - **Aceite (teste com fetch mockado):** offline/erro/`title: null` → `null` sem lançar; cancelável.
 
-### [ ] T-044 — Formulário de captura (componente único)
+### [ X ] T-044 — Formulário de captura (componente único)
 - **Escopo:** `features/capture/CaptureForm` usado em `/save` e no Modal: título (≤ 200, fallback domínio), nota (≤ 280), categoria, tags, favorito, validação inline de URL; botão **Salvar habilitado imediatamente**; fluxo de `/api/metadata` com `isTitleDirty` e Caso B (salvar antes da resposta → `enrichBookmark`); pílula **"Já salvo"** + botão **"Atualizar Link"** e pré-preenchimento de nota nova; `Ctrl+Enter` salva; teclado virtual não cobre o botão.
 - **Refs:** RF-03, RF-05, RF-08, RF-10, A§7.2.
 - **Dependências:** T-033, T-034, T-042, T-043.
 - **Aceite (componente/manual; E2E na T-061):** digitar no título antes da resposta tardia mantém o texto do usuário; offline salva com domínio como título; link ativo existente mostra "Já salvo".
 
-### [ ] T-045 — Rota `/save` (captura externa)
+### [ X ] T-045 — Rota `/save` (captura externa)
 - **Escopo:** extração via `share-extractor`; URL inválida → aviso + botão para `/` (RF-04); pós-salvar: `source=bookmarklet` → `window.close()` após ~1,2 s + botão "Fechar janela"; Share Target → botões "Abrir meus links" e "Fechar". Não depende de `window.opener`.
 - **Refs:** RF-01, RF-02, RF-04, RF-09, RF-10.
 - **Dependências:** T-044, T-013.
 - **Aceite (componente/manual; E2E na T-061):** `/save?url=…&source=bookmarklet` salva e tenta fechar; `/save?text=olha%20https://x.com/a.` extrai a URL; `/save` sem URL válida mostra o aviso; interativo < 500 ms com cache (medir, T-062).
 
-### [ ] T-046 — Dashboard: sidebar, busca e filtros
+### [ X ] T-046 — Dashboard: sidebar, busca e filtros
 - **Escopo:** Sidebar (Todos, Inbox, Favoritos, categorias com contador + "Gerenciar", tags com contador), barra de busca (atalhos `/` e `Ctrl+K`), filtros na URL (`replace` ao digitar, `push` ao alternar), estado ativo exclusivo.
 - **Refs:** RF-11, RF-12.
 - **Dependências:** T-035, T-041.
 - **Aceite (componente/manual; E2E na T-061):** filtros sobrevivem a reload; voltar/avançar funciona; múltiplas tags em AND; busca ignora acentos.
 
-### [ ] T-047 — Dashboard: listagem
+### [ X ] T-047 — Dashboard: listagem
 - **Escopo:** Cards e Lista Compacta (favicon via `/api/favicon` ou avatar local conforme `faviconMode`, título abre em nova aba com `rel="noopener noreferrer"`, badge de domínio, nota, categoria, até 2 tags + `+N`, data pt-BR), alternância `viewMode`, ordenação `sortBy` (RF-16), empty states distintos (coleção vazia × busca sem resultado).
 - **Refs:** RF-13, RF-16.
 - **Dependências:** T-046.
 - **Aceite:** `faviconMode = 'local-only'` não gera nenhuma requisição a `/api/favicon`; imagem quebrada cai no avatar.
 
-### [ ] T-048 — Dashboard: CRUD de links
-- **Escopo:** ações por item (favoritar, copiar URL com toast, editar abrindo o Modal com URL **somente leitura**, excluir), botão/campo "adicionar link" abrindo o Modal (RF-03), exclusão imediata com toast `Link excluído · '<Título>'` + **[ Desfazer ]** por 5 s, menu por item em telas sem hover, toasts "Link salvo"/"Link atualizado" ao fechar o Modal.
+### [ X ] T-048 — Dashboard: CRUD de links
+- **Escopo:** componente `Dialog` (pivotado da T-042) para o Modal do Dashboard; ações por item (favoritar, copiar URL com toast, editar abrindo o Modal com URL **somente leitura**, excluir), botão/campo "adicionar link" abrindo o Modal (RF-03), exclusão imediata com toast `Link excluído · '<Título>'` + **[ Desfazer ]** por 5 s, menu por item em telas sem hover, toasts "Link salvo"/"Link atualizado" ao fechar o Modal.
 - **Refs:** RF-03, RF-09, RF-14.
 - **Dependências:** T-044, T-047.
 - **Aceite (componente/manual; E2E na T-061):** excluir → desfazer em 5 s restaura tudo; após 5 s o link continua excluído; copiar URL mostra toast; editar não permite alterar a URL.
 
-### [ ] T-049 — Rota `/categories`
+### [ X ] T-049 — Rota `/categories`
 - **Escopo:** CRUD com busca local, paleta de 8 cores, 24 ícones, contagem de links, confirmação de exclusão informando quantos links serão afetados, erro inline para nome duplicado.
 - **Refs:** RF-15.
 - **Dependências:** T-034, T-041.
 - **Aceite (componente/manual; E2E na T-061):** excluir categoria com 3 links → confirmação cita "3 links" → links aparecem na Inbox; renomear para nome já existente mostra erro.
 
-### [ ] T-050 — `/settings`: preferências, persistência e instalação
+### [ X ] T-050 — `/settings`: preferências, persistência e instalação
 - **Escopo:** controles de tema, `viewMode`, `sortBy`, `fetchMetadata`, `faviconMode` (sincronizados com o Dashboard); status do `storage.persist()` ("Armazenamento protegido" / "Pode ser apagado pelo navegador" + orientação); seção "Salvar de qualquer lugar" (botão instalar via `beforeinstallprompt`, instruções Android e iOS adaptadas às capacidades detectadas).
 - **Refs:** RF-19, RF-20, RF-21.
 - **Dependências:** T-040, T-041, T-033.
 - **Aceite:** alterar `sortBy` em Settings reflete no Dashboard e vice-versa; botão de instalar só aparece quando o evento existe.
 
-### [ ] T-051 — Bookmarklet
+### [ X ] T-051 — Bookmarklet
 - **Escopo:** gerador em `/settings` com `window.location.origin` (A§6.3), link arrastável, instruções e botão copiar; teste de unidade do gerador (sai `javascript:` válido e URL-encoded).
 - **Refs:** RF-02, RF-20.
 - **Dependências:** T-050, T-045.
 - **Aceite:** em página real, clicar no bookmarklet abre popup 440×580 em `/save?...&source=bookmarklet` com `url`, `title`, `text` (≤ 280) e `icon` preenchidos.
 
-### [ ] T-052 — `/settings`: backup (exportar/importar)
+### [ X ] T-052 — `/settings`: backup (exportar/importar)
 - **Escopo:** botões exportar `.json`/`.md`, importar com seletor de arquivo, `zod` carregado sob demanda (D-09), banner `X criados · Y atualizados · Z ignorados` + 2ª linha condicional de ajustes de sanitização, erros estruturais claros, exibição de `lastBackupAt`.
 - **Refs:** RF-17, RF-18.
 - **Dependências:** T-036, T-050.
 - **Aceite (componente/manual; E2E na T-061):** exportar → reimportar mostra banner; arquivo inválido não altera dados; chunk `settings` não inclui `zod` até iniciar a importação.
 
-### [ ] T-053 — Atalhos e acessibilidade transversal
+### [ X ] T-053 — Atalhos e acessibilidade transversal
 - **Escopo:** `/` e `Ctrl+K` (busca), `Ctrl+Enter` (salvar), `Esc` (dropdown/modal), foco visível, `aria-*` nos componentes, contraste AA nos dois temas, `prefers-reduced-motion`.
 - **Refs:** RNF-6, RNF-7.
 - **Dependências:** T-044, T-046, T-048.
 - **Aceite:** fluxo completo (capturar, buscar, excluir, desfazer) só com teclado; Lighthouse/axe sem violações críticas.
 
-### [ ] T-054 — Estados de erro e vazio
+### [ X ] T-054 — Estados de erro e vazio
 - **Escopo:** error boundary por rota, estado de falha do Dexie (ex.: modo privado/quota), mensagens pt-BR consistentes.
 - **Dependências:** T-047, T-049, T-050.
 - **Aceite:** simular falha de abertura do IndexedDB mostra mensagem útil (não tela branca).
@@ -298,13 +298,13 @@
 
 ## FASE 5 — PWA, qualidade e deploy
 
-### [ ] T-060 — PWA: manifest, service worker e atualização
+### [ X ] T-060 — PWA: manifest, service worker e atualização
 - **Escopo:** **editar** o `vite.config.ts` existente (não recriar), adicionando `vite-plugin-pwa` com `registerType: 'prompt'`, `navigateFallback: '/index.html'`, **`navigateFallbackDenylist: [/^\/api\//]`**, manifest (A§8.2: `share_target` GET → `/save`, `display: standalone`, ícones maskable), banner "Atualização disponível — Recarregar" que só chama `updateServiceWorker(true)` no clique.
 - **Refs:** RF-01, RNF-2, RNF-9.
 - **Dependências:** T-045, T-047.
 - **Aceite:** Lighthouse PWA instalável; offline, o app abre e `/save?url=…` funciona; `/api/*` offline **não** retorna HTML; nova versão não recarrega durante captura em andamento.
 
-### [ ] T-061 — Testes E2E (Playwright)
+### [ X ] T-061 — Testes E2E (Playwright)
 - **Escopo:** os 4 fluxos de A§10-4: captura externa + "Já salvo", captura interna com metadata assíncrono e `isTitleDirty` (mock de `/api/metadata`), excluir + desfazer, exportar `.json` + reimportar.
 - **Dependências:** T-045, T-048, T-052.
 - **Aceite:** `pnpm --filter @sevd/web e2e` verde em Chromium.

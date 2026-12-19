@@ -128,9 +128,9 @@ export default [
     },
   },
 
-  // 5. apps/web/src/ui: react, lucide-react, @sevd/core. Forbidden imports: dexie, @sevd/api, data, services, features
+  // 5. apps/web/src/shared: react, lucide-react, @sevd/core. Forbidden imports: dexie, @sevd/api, data, services, features
   {
-    files: ["apps/web/src/ui/**/*.{ts,tsx,js,jsx}"],
+    files: ["apps/web/src/shared/components/**/*.{ts,tsx,js,jsx}"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -138,11 +138,11 @@ export default [
           paths: [
             {
               name: "dexie",
-              message: "UI components cannot import 'dexie'.",
+              message: "Shared components cannot import 'dexie'.",
             },
             {
               name: "@sevd/api",
-              message: "UI components cannot import '@sevd/api'.",
+              message: "Shared components cannot import '@sevd/api'.",
             },
           ],
           patterns: [
@@ -156,7 +156,7 @@ export default [
                 "@/features/**",
               ],
               message:
-                "UI components cannot import from data, services, or features layers.",
+                "Shared components cannot import from data, services, or features layers.",
             },
           ],
         },

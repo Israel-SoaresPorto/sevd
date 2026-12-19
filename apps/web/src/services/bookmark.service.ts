@@ -171,3 +171,5 @@ export function createBookmarkService(database: SevdDatabase = db) {
     },
   }
 }
+
+export const bookmarkService = createBookmarkService(db)
