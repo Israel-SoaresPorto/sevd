@@ -19,6 +19,7 @@ import TagBadge from '../tag-badge'
 import type { DashboardView } from '@/routes/-search-params'
 import { Button } from '../ui/button'
 import { cn } from 'cn'
+import Logo from './logo'
 
 export type SidebarActiveSection =
   | { type: 'all' }
@@ -91,7 +92,7 @@ export default function AppSidebar({
   return (
     <Sidebar className="w-64 border-r bg-background">
       <SidebarHeader className="px-4 text-lg font-semibold">
-        <span className="text-lg font-semibold">SEVD</span>
+        <Logo />
         <Button
           variant="ghost"
           size="icon"

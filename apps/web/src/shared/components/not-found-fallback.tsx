@@ -8,7 +8,7 @@ export interface NotFoundViewProps {
 
 export function NotFoundView({ onGoHome }: NotFoundViewProps) {
   return (
-    <main className="flex min-h-[60dvh] w-full items-center justify-center p-4">
+    <main className="flex h-dvh w-full items-center justify-center p-4">
       <section className="flex max-w-md flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border px-6 py-12 text-center">
         <div className="flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
           <Compass aria-hidden="true" className="size-6" />

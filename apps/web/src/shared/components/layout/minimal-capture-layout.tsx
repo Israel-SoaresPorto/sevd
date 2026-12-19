@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ChevronLeft } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import Logo from './logo'
 
 export interface MinimalCaptureLayoutProps {
   children: ReactNode
@@ -27,7 +28,7 @@ export function MinimalCaptureLayout({
               <span>Meus links</span>
             </Link>
           )}
-          <span className="text-lg font-bold tracking-tight">SEVD</span>
+          <Logo />
         </div>
         <h1 className="text-sm text-muted-foreground">Salvar link</h1>
       </header>
