@@ -1,7 +1,6 @@
 import { Folder, Pencil, Plus, Search, SearchX, Trash2, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/shared/components/ui/button'
-import { Card } from '@/shared/components/ui/card'
 import {
   InputGroup,
   InputGroupAddon,

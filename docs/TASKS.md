@@ -298,7 +298,7 @@
 
 ## FASE 5 — PWA, qualidade e deploy
 
-### [ ] T-060 — PWA: manifest, service worker e atualização
+### [ X ] T-060 — PWA: manifest, service worker e atualização
 - **Escopo:** **editar** o `vite.config.ts` existente (não recriar), adicionando `vite-plugin-pwa` com `registerType: 'prompt'`, `navigateFallback: '/index.html'`, **`navigateFallbackDenylist: [/^\/api\//]`**, manifest (A§8.2: `share_target` GET → `/save`, `display: standalone`, ícones maskable), banner "Atualização disponível — Recarregar" que só chama `updateServiceWorker(true)` no clique.
 - **Refs:** RF-01, RNF-2, RNF-9.
 - **Dependências:** T-045, T-047.

@@ -19,7 +19,7 @@ export interface DashboardSidebarProps {
 export function DashboardSidebar({ deps }: DashboardSidebarProps = {}) {
   const navigate = useNavigate()
   const matchRoute = useMatchRoute()
-  const search = useSearch({ strict: false }) as DashboardSearchParams
+  const search = useSearch({ strict: false })
 
   const isHome = Boolean(matchRoute({ to: '/' }))
   const isCategoriesManage = Boolean(matchRoute({ to: '/categories' }))

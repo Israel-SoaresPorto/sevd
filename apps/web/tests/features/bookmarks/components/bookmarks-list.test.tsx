@@ -105,7 +105,7 @@ describe('BookmarksList', () => {
     const img = getByAltText('Favicon para developer.mozilla.org')
     expect(img).toHaveAttribute(
       'src',
-      `/api/favicon?url=${encodeURIComponent(sampleBookmark.faviconUrl!)}`,
+      `/api/favicon?url=${encodeURIComponent(sampleBookmark.faviconUrl)}`,
     )
 
     fireEvent.error(img)
