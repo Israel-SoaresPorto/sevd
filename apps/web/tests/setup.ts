@@ -4,6 +4,13 @@ import '@testing-library/jest-dom/vitest'
 
 const persist = vi.fn().mockResolvedValue(true)
 
+vi.mock('virtual:pwa-register/react', () => ({
+  useRegisterSW: () => ({
+    needRefresh: [false, vi.fn()],
+    offlineReady: [false, vi.fn()],
+    updateServiceWorker: vi.fn(),
+  }),
+}))
 
 function createMatchMedia(matches: boolean): (query: string) => MediaQueryList {
   return (query: string): MediaQueryList => ({

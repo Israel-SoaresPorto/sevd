@@ -10,6 +10,7 @@ import { Toaster } from '@/shared/components/ui/toast'
 import { pwaInstallStore } from '@/lib/pwa-install'
 import { RouteErrorFallback } from '@/shared/components/route-error-fallback'
 import { NotFoundFallback } from '@/shared/components/not-found-fallback'
+import { PwaUpdateBanner } from '@/shared/components/pwa-update-banner'
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -39,6 +40,7 @@ function RootComponent() {
           },
         ]}
       />
+      <PwaUpdateBanner />
     </>
   )
 }
